@@ -1,0 +1,1 @@
+// ESSA É A NOSSA GLOBAL
