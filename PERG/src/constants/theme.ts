@@ -32,7 +32,7 @@ export const Font = {
 // 1. COMPONENTES
 // ===========================================================
 
-const baseBtn: ViewStyle = {
+export const baseBtn: ViewStyle = {
 
     borderRadius: 20,
     width: "100%",
@@ -40,10 +40,21 @@ const baseBtn: ViewStyle = {
 
 }
 
-const baseImput = {
+export const baseImput = {
     borderRadius: 20,
     width: "100%",
     display: "flex",
     backgroundColor: Colors.superficie,
     fontFamily: Font.texto,
+}
+
+export const baseBtn2 = {
+    height: 60,
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    width: "100%",
+    borderRadius: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row"
 }
