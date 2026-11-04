@@ -1,5 +1,6 @@
 // ESSA É A NOSSA GLOBAL
 
+import { useFonts } from "expo-font";
 import { ViewStyle } from "react-native"
 
 
@@ -22,21 +23,37 @@ export const Colors = {
 
 }
 
+//============================================================
+// FONTES 
+//============================================================
+
 export const Font = {
 
-    destaque: "outfit",
+    destaque: "outfit_SemiBold",
     texto: "urbanist"
 }
+
+// export const Font = useFonts({
+//           destaque: require("../../../assets/fonts/Outfit-SemiBold.ttf"),
+//           texto: require("../../../assets/fonts/Urbanist-Light.ttf")
+//       });
+
 
 // ===========================================================
 // 1. COMPONENTES
 // ===========================================================
 
+
 export const baseBtn: ViewStyle = {
 
-    borderRadius: 20,
+    height: 60,
+    paddingVertical: 12,
+    paddingHorizontal: 24,
     width: "100%",
-    display: "flex",
+    borderRadius: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row"
 
 }
 
@@ -48,7 +65,7 @@ export const baseImput = {
     fontFamily: Font.texto,
 }
 
-export const baseBtn2 = {
+export const baseBtnB = {
     height: 60,
     paddingVertical: 12,
     paddingHorizontal: 24,
@@ -58,3 +75,4 @@ export const baseBtn2 = {
     justifyContent: "center",
     flexDirection: "row"
 }
+
