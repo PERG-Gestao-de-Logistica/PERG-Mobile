@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { BotaoVerde, Colors, Margem } from '../../constants/theme';
 
 export const styles = StyleSheet.create({
     container: {
@@ -6,12 +7,11 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
         alignSelf: "center",
         // justifyContent: 'space-between',
-        backgroundColor: '#05BDB4',
-        borderRadius: 20,
+        ...BotaoVerde,
         padding: 8,
         minHeight: 86,
         gap: 4,
-        maxWidth: 380
+        // ...Margem
     },
 
     tab: {
@@ -33,15 +33,15 @@ export const styles = StyleSheet.create({
     icone: {
         width: 27,
         height: 27,
-        tintColor: '#004D4A',
+        tintColor: Colors.verdeEscuro,
     },
 
     iconeAtivo: {
-        tintColor: '#FFFFFF',
+        tintColor: Colors.branco,
     },
 
     labelAtivo: {
-        color: '#FFFFFF',
+        color: Colors.branco,
         fontSize: 14,
         fontWeight: '600',
     },

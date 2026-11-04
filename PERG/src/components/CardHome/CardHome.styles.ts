@@ -1,6 +1,68 @@
 import { StyleSheet } from 'react-native';
+import { Sombra, Colors, BotaoVerde, Margem, TextoBotaoVerde, Titulo, Texto } from '../../constants/theme';
 
 export const styles = StyleSheet.create({
+
+    card: {
+        // backgroundColor: Colors.fundoClaro,
+        ...Sombra,
+        // ...Margem,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        marginBottom: 15
+    },
+
+    cardTexto: {
+        flex: 1,
+        minWidth: 0,
+        gap: 4,
+    },
+
+    loja: {
+        ...BotaoVerde,
+        alignSelf: 'flex-start',
+        alignItems: 'center',
+        height: 30,
+        paddingHorizontal: 12,
+    },
+
+    nomeLoja: {
+        ...TextoBotaoVerde,
+        fontSize: 15
+    },
+
+    tituloCard: {
+
+
+    },
+
+    textoTitulo: {
+        ...Titulo,
+        fontSize: 22,
+    },
+
+    subTituloCard: {
+
+    },
+
+    textoSubTitulo: {
+        ...Texto,
+        fontSize: 15
+    },
+
+    botaoPlay: {
+        ...BotaoVerde,
+        height: 50,
+        width: 70,
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+
+    iconePlay: {
+        width: 20,
+        height: 20
+    },
 
     overlay: {
         flex: 1,
@@ -14,21 +76,8 @@ export const styles = StyleSheet.create({
         width: '100%',
         maxWidth: 340,
         height: 500,
-        backgroundColor: '#EFF5F9',
 
-        shadowColor: '#000000',
-        shadowOffset: {
-            width: 0,
-            height: 2,
-        },
-        shadowOpacity: 0.15,
-        shadowRadius: 2,
-        elevation: 3,
-        
-        borderColor: '#7A797D', 
-        borderWidth: 1,
-        borderRadius: 20,
-        padding: 14,
+        ...Sombra
     },
 
     cabecalho: {
@@ -55,7 +104,7 @@ export const styles = StyleSheet.create({
     codigoRota: {
         fontSize: 30,
         fontWeight: 'bold',
-        color: '#004D4A',
+        color: Colors.verdeEscuro,
     },
 
     iconePinMapa: {
@@ -72,12 +121,12 @@ export const styles = StyleSheet.create({
     rotulo: {
         fontSize: 20,
         fontWeight: 'bold',
-        color: '#000000',
+        color: Colors.preto,
     },
 
     enderecoTexto: {
         fontSize: 25,
-        color: '#000000',
+        color: Colors.preto,
     },
 
     informacoesEntrega: {
@@ -97,19 +146,18 @@ export const styles = StyleSheet.create({
     infoValor: {
         fontSize: 30,
         fontWeight: 'bold',
-        color: '#000000',
+        color: Colors.preto,
     },
 
     infoLegenda: {
         fontSize: 20,
-        color: '#555555',
+        color: Colors.preto,
         marginTop: 3,
     },
 
     botaoIniciar: {
         minHeight: 50,
-        backgroundColor: '#05BDB4',
-        borderRadius: 20,
+        ...BotaoVerde,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
@@ -119,7 +167,7 @@ export const styles = StyleSheet.create({
     textoBotao: {
         fontSize: 20,
         fontWeight: 'bold',
-        color: '#004D4A',
+        color: Colors.verdeEscuro,
     },
 
 })

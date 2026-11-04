@@ -8,20 +8,19 @@ export default function CardHome() {
 
     return (
         <View style={styles.card}>
-            <View style={styles.loja}><Text style={styles.nomeLoja}>... Commerce</Text></View>
-            <View style={styles.tituloCard}><Text style={styles.textoTitulo}>4 paradas  •  Zona Leste</Text></View>
-            <View style={styles.subTituloCard}><Text style={styles.textoSubTitulo}>Atribuída pela operação às 09:45</Text></View>
-            <View style={styles.botao}>
-
-                <TouchableOpacity
-                    style={styles.botaoPlay}
-                    onPress={() => setModalVisivel(true)}
-                    accessibilityRole="button"
-                    accessibilityLabel="Abrir detalhes do percurso"
-                >
-                    <Image style={styles.iconePlay} source={require('../../../assets/imgs/iconePlay.png')} ></Image>
-                </TouchableOpacity>
+            <View style={styles.cardTexto}>
+                <View style={styles.loja}><Text style={styles.nomeLoja}>... Commerce</Text></View>
+                <View style={styles.tituloCard}><Text style={styles.textoTitulo}>4 paradas  •  Zona Leste</Text></View>
+                <View style={styles.subTituloCard}><Text style={styles.textoSubTitulo}>Atribuída pela operação às 09:45</Text></View>
             </View>
+            <TouchableOpacity
+                style={styles.botaoPlay}
+                onPress={() => setModalVisivel(true)}
+                accessibilityRole="button"
+                accessibilityLabel="Abrir detalhes do percurso"
+            >
+                <Image style={styles.iconePlay} source={require('../../../assets/imgs/iconePlay.png')} ></Image>
+            </TouchableOpacity>
 
             <Modal
                 visible={modalVisivel}
