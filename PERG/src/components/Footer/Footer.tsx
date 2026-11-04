@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { styles } from './Footer.styles';

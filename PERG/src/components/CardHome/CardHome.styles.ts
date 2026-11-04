@@ -35,44 +35,49 @@ export const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: 5,
-        marginBottom: 100,
+        marginBottom: 50,
     },
 
     tituloRota: {
         flexDirection: 'row',
-        marginRight: 215,
+        marginRight: 180,
         gap: 5,
     },
 
     botaoFechar: {
-        width: 30,
-        height: 30,
+        width: 40,
+        height: 40,
         borderRadius: 15,
         alignItems: 'center',
         justifyContent: 'center',
     },
 
     codigoRota: {
-        fontSize: 16,
+        fontSize: 30,
         fontWeight: 'bold',
         color: '#004D4A',
     },
 
+    iconePinMapa: {
+        marginTop: 7,
+        width: 30,
+        height: 30
+    },
+
     endereco: {
-        marginBottom: 20,
+        marginBottom: 40,
         gap: 6,
     },
 
     rotulo: {
-        fontSize: 11,
+        fontSize: 20,
         fontWeight: 'bold',
-        color: '#111111',
+        color: '#000000',
     },
 
-
     enderecoTexto: {
-        fontSize: 15,
-        color: '#222222',
+        fontSize: 25,
+        color: '#000000',
     },
 
     informacoesEntrega: {
@@ -80,7 +85,7 @@ export const styles = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'center',
         marginTop: 2,
-        marginBottom: 100,
+        marginBottom: 40,
         paddingHorizontal: 5,
     },
 
@@ -90,19 +95,19 @@ export const styles = StyleSheet.create({
     },
 
     infoValor: {
-        fontSize: 14,
+        fontSize: 30,
         fontWeight: 'bold',
-        color: '#111111',
+        color: '#000000',
     },
 
     infoLegenda: {
-        fontSize: 10,
+        fontSize: 20,
         color: '#555555',
         marginTop: 3,
     },
 
     botaoIniciar: {
-        minHeight: 38,
+        minHeight: 50,
         backgroundColor: '#05BDB4',
         borderRadius: 20,
         flexDirection: 'row',
@@ -112,7 +117,7 @@ export const styles = StyleSheet.create({
     },
 
     textoBotao: {
-        fontSize: 12,
+        fontSize: 20,
         fontWeight: 'bold',
         color: '#004D4A',
     },
