@@ -1,5 +1,5 @@
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Text, View, Image, TouchableOpacity, Alert, Animated, PanResponder } from "react-native";
+import { Text, View, Image, TouchableOpacity, Alert, Animated, PanResponder, ScrollView } from "react-native";
 import { useRef, useState } from 'react';
 import { styles } from "./home.styles"
 import Footer from "../../components/Footer/Footer";
@@ -58,10 +58,11 @@ export default function Home() {
     ).current;
 
     return (
-        <SafeAreaView style={styles.safeArea}>
+        <SafeAreaView style={styles.safeArea} >
 
-            <View style={styles.container}>
-
+            <ScrollView style={styles.container}
+                showsVerticalScrollIndicator={false}
+            >
                 <View style={styles.cabecalho}>
                     <View style={styles.textoCabecalho}>
                         <Text style={styles.data}>Sexta, 8 out</Text>
@@ -90,8 +91,8 @@ export default function Home() {
                             <Image
                                 source={
                                     andando
-                                        ? require('../../../assets/imgs/iconeCaminhaoAndando.png') 
-                                        : require('../../../assets/imgs/iconeCaminhao.png')  
+                                        ? require('../../../assets/imgs/iconeCaminhaoAndando.png')
+                                        : require('../../../assets/imgs/iconeCaminhao.png')
                                 }
                                 style={styles.iconeCaminhao}
                                 resizeMode="contain"
@@ -111,8 +112,8 @@ export default function Home() {
                 </View>
 
                 <CardHome></CardHome>
-                <Footer></Footer>
-            </View>
+            </ScrollView>
+            <Footer active="Home"/>
         </SafeAreaView>
     )
 }

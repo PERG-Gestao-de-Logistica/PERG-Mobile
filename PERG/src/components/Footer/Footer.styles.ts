@@ -3,15 +3,19 @@ import { BotaoVerde, Colors, Margem } from '../../constants/theme';
 
 export const styles = StyleSheet.create({
     container: {
+        position: 'absolute',
+        bottom: 20,
+        left: 0,
+        right: 0,
+
+        ...Margem,
+
         flexDirection: 'row',
         alignItems: 'center',
-        alignSelf: "center",
-        // justifyContent: 'space-between',
         ...BotaoVerde,
         padding: 8,
         minHeight: 86,
         gap: 4,
-        // ...Margem
     },
 
     tab: {
@@ -33,16 +37,16 @@ export const styles = StyleSheet.create({
     icone: {
         width: 27,
         height: 27,
-        tintColor: Colors.verdeEscuro,
+        // tintColor: Colors.verdeEscuro,
     },
 
-    iconeAtivo: {
-        tintColor: Colors.branco,
-    },
+    // iconeAtivo: {
+    //     tintColor: Colors.branco,
+    // },
 
-    labelAtivo: {
-        color: Colors.branco,
-        fontSize: 14,
-        fontWeight: '600',
-    },
+    // labelAtivo: {
+    //     color: Colors.branco,
+    //     fontSize: 14,
+    //     fontWeight: '600',
+    // },
 });

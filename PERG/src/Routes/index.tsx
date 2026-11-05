@@ -1,0 +1,49 @@
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+
+import { RootStackParamList } from "./types";
+import React from "react";
+// import Login from "../pages/login/Login";
+import Perfil from "../pages/Perfil/perfil";
+// import Historico from "../pages/Historico/historico";
+import Home from "../pages/Home/home";
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
+
+export default function Routes() {
+
+    return (
+        <NavigationContainer>
+            <Stack.Navigator
+                initialRouteName="Home"
+                screenOptions={{ headerShown: false }}
+            >
+                {/* <Stack.Screen
+                    name="Login"
+                    component={Login}
+                /> */}
+
+                <Stack.Screen
+                    name="Home"
+                    component={Home}
+                />
+
+                {/* <Stack.Screen
+                    name="Perfil"
+                    component={Perfil}
+                />  */}
+
+                {/* <Stack.Screen
+                    name="Historico"
+                    component={Historico}
+                />
+
+                <Stack.Screen
+                    name="Rota"
+                    component={Rota}
+                /> */}
+
+            </Stack.Navigator>
+        </NavigationContainer>
+    );
+}

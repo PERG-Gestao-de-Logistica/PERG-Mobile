@@ -1,65 +1,96 @@
-import { useState } from 'react';
-import { View, Text, TouchableOpacity, Image } from 'react-native';
+
+import { View, TouchableOpacity, Image } from 'react-native';
 import { styles } from './Footer.styles';
+import { useNavigation } from '@react-navigation/native';
+import type { RootStackParamList } from '../../Routes/types';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
-const tabs = [
-    {
-        id: 'inicio',
-        label: 'Início',
-        icon: require('../../../assets/imgs/iconeHome.png'),
-    },
-    {
-        id: 'rota',
-        label: 'Rota',
-        icon: require('../../../assets/imgs/iconeRota.png'),
-    },
-    {
-        id: 'historico',
-        label: 'Histórico',
-        icon: require('../../../assets/imgs/iconeHistorico.png'),
-    },
-    {
-        id: 'perfil',
-        label: 'Perfil',
-        icon: require('../../../assets/imgs/iconePerfil.png'),
-    },
-] as const;
+type NavigationProps = NativeStackNavigationProp<RootStackParamList>;
 
-export default function Footer() {
-    const [abaAtiva, setAbaAtiva] = useState('inicio');
+export default function Footer({
+    active = 'Home',
+}: {
+    active?: string;
+}) {
+    const navigation = useNavigation<NavigationProps>();
 
     return (
         <View style={styles.container}>
-            {tabs.map((tab) => {
-                const ativo = abaAtiva === tab.id;
+            <TouchableOpacity
+                style={[
+                    styles.tab,
+                    active === 'Home' && styles.tabAtiva,
+                ]}
+                onPress={() => navigation.navigate('Home')}
+                activeOpacity={0.8}
+            >
+                <Image
+                    source={
+                        active === 'Home'
+                            ? require('../../../assets/imgs/iconeHomeAtivo.png')
+                            : require('../../../assets/imgs/iconeHome.png')
+                    }
+                    style={styles.icone}
+                    resizeMode="contain"
+                />
+            </TouchableOpacity>
 
-                return (
-                    <TouchableOpacity
-                        key={tab.id}
-                        style={[
-                            styles.tab,
-                            ativo && styles.tabAtiva,
-                        ]}
-                        onPress={() => setAbaAtiva(tab.id)}
-                        activeOpacity={0.8}
-                    >
-                        <Image
-                            style={[
-                                styles.icone,
-                                ativo && styles.iconeAtivo,
-                            ]}
-                            source={tab.icon}
-                            resizeMode="contain"
-                        />
+            <TouchableOpacity
+                style={[
+                    styles.tab,
+                    active === 'Rota' && styles.tabAtiva,
+                ]}
+                onPress={() => navigation.navigate('Rota')}
+                activeOpacity={0.8}
+            >
+                <Image
+                    source={
+                        active === 'Rota'
+                            ? require('../../../assets/imgs/iconeRotaAtivo.png')
+                            : require('../../../assets/imgs/iconeRota.png')
+                    }
+                    style={styles.icone}
+                    resizeMode="contain"
+                />
+            </TouchableOpacity>
 
-                        {ativo && (
-                            <Text style={styles.labelAtivo}>
-                                {tab.label}
-                            </Text>
-                        )}
-                    </TouchableOpacity>
-                );
-            })}
+            <TouchableOpacity
+                style={[
+                    styles.tab,
+                    active === 'Historico' && styles.tabAtiva,
+                ]}
+                onPress={() => navigation.navigate('Historico')}
+                activeOpacity={0.8}
+            >
+                <Image
+                    source={
+                        active === 'Historico'
+                            ? require('../../../assets/imgs/iconeHistoricoAtivo.png')
+                            : require('../../../assets/imgs/iconeHistorico.png')
+                    }
+                    style={styles.icone}
+                    resizeMode="contain"
+                />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+                style={[
+                    styles.tab,
+                    active === 'Perfil' && styles.tabAtiva,
+                ]}
+                onPress={() => navigation.navigate('Perfil')}
+                activeOpacity={0.8}
+            >
+                <Image
+                    source={
+                        active === 'Perfil'
+                            ? require('../../../assets/imgs/iconePerfilAtivo.png')
+                            : require('../../../assets/imgs/iconePerfil.png')
+                    }
+                    style={styles.icone}
+                    resizeMode="contain"
+                />
+            </TouchableOpacity>
         </View>
     );
 }

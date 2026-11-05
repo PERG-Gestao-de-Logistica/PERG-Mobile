@@ -4,7 +4,8 @@ import { BotaoVerde, Colors, Margem, Sombra, Texto, TextoBotaoVerde, Titulo } fr
 export const styles = StyleSheet.create({
 
     safeArea: {
-        backgroundColor: Colors.fundoClaro
+        backgroundColor: Colors.fundoClaro,
+        flex: 1
     },
 
     container: {
@@ -23,12 +24,12 @@ export const styles = StyleSheet.create({
 
     data: {
         ...Texto,
-        fontSize: 30
+        fontSize: 20
     },
 
     nome: {
         ...Titulo,
-        fontSize: 40
+        fontSize: 30
     },
 
     avatarPerfil: {
@@ -86,15 +87,23 @@ export const styles = StyleSheet.create({
         resizeMode: 'contain',
     },
 
-    data: {
-
+    linhaLogo: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'stretch'
     },
 
-    data: {
-
+    linha: {
+        height: 2,
+        backgroundColor: Colors.cinza,
+        width: 150,
+        marginVertical: 30
     },
 
-    data: {
-
+    logoImg: {
+        width: 50,
+        height: 50,
+        margin: 10,
+        resizeMode: 'contain',
     },
 })
