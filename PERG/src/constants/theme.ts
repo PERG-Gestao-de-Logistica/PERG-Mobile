@@ -8,7 +8,7 @@ export const Colors = {
 
     // Cores principais. 
 
-    destaque: "#03BFB5", 
+    destaque: "#03BFB5",
     primario: "#004146",
     secundario: "#018076",
     superficie: "#C7E2E3",
@@ -19,7 +19,7 @@ export const Colors = {
 
     vermelho: "#820C0C",
     amarelo: "#BF8D03",
-    
+
 
 }
 
@@ -27,17 +27,23 @@ export const Colors = {
 // FONTES 
 //============================================================
 
+// export const Font = {
+
+//     destaque: "outfit_SemiBold",
+//     texto: "urbanist"
+// }
+
 export const Font = {
+    destaque: "destaque", // Fonte de títulos
+    texto: "texto",       // Fonte de textos comuns
+};
 
-    destaque: "outfit_SemiBold",
-    texto: "urbanist"
+export function useAppFonts() {
+    return useFonts({
+        [Font.destaque]: require("../../assets/fonts/Outfit-SemiBold.ttf"),
+        [Font.texto]: require("../../assets/fonts/Urbanist-Light.ttf"),
+    });
 }
-
-// export const Font = useFonts({
-//           destaque: require("../../../assets/fonts/Outfit-SemiBold.ttf"),
-//           texto: require("../../../assets/fonts/Urbanist-Light.ttf")
-//       });
-
 
 // ===========================================================
 // 1. COMPONENTES
@@ -53,7 +59,9 @@ export const baseBtn: ViewStyle = {
     borderRadius: 20,
     alignItems: "center",
     justifyContent: "center",
-    flexDirection: "row"
+    flexDirection: "row",
+    marginLeft: 0,
+    marginRight: 900,
 
 }
 
