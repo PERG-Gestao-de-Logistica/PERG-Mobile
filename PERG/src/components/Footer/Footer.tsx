@@ -1,5 +1,5 @@
 
-import { View, TouchableOpacity, Image } from 'react-native';
+import { View, TouchableOpacity, Image, Text } from 'react-native';
 import { styles } from './Footer.styles';
 import { useNavigation } from '@react-navigation/native';
 import type { RootStackParamList } from '../../Routes/types';
@@ -7,6 +7,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 type NavigationProps = NativeStackNavigationProp<RootStackParamList>;
 
+// footer 
 export default function Footer({
     active = 'Home',
 }: {
@@ -33,6 +34,7 @@ export default function Footer({
                     style={styles.icone}
                     resizeMode="contain"
                 />
+                {active === 'Home' && <Text style={styles.textoAba}>Início</Text>}
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -52,6 +54,7 @@ export default function Footer({
                     style={styles.icone}
                     resizeMode="contain"
                 />
+                {active === 'Rota' && <Text style={styles.textoAba}>Rota</Text>}
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -71,6 +74,7 @@ export default function Footer({
                     style={styles.icone}
                     resizeMode="contain"
                 />
+                {active === 'Historico' && <Text style={styles.textoAba}>Histórico</Text>}
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -90,6 +94,7 @@ export default function Footer({
                     style={styles.icone}
                     resizeMode="contain"
                 />
+                {active === 'Perfil' && <Text style={styles.textoAba}>Perfil</Text>}
             </TouchableOpacity>
         </View>
     );
