@@ -4,8 +4,8 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { RootStackParamList } from "./types";
 import React from "react";
 // import Login from "../pages/login/Login";
-import Perfil from "../pages/Perfil/perfil";
-// import Historico from "../pages/Historico/historico";
+// import Perfil from "../pages/Perfil/perfil";
+import Historico from "../pages/Historico/historico";
 import Home from "../pages/Home/home";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -33,12 +33,12 @@ export default function Routes() {
                     component={Perfil}
                 />  */}
 
-                {/* <Stack.Screen
+                <Stack.Screen
                     name="Historico"
                     component={Historico}
                 />
 
-                <Stack.Screen
+                {/* <Stack.Screen
                     name="Rota"
                     component={Rota}
                 /> */}
