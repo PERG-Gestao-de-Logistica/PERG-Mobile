@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { BotaoVerde, Colors, Margem, Texto } from '../../constants/theme';
+import { BotaoVerde, Colors, Margem, Texto, Titulo } from '../../constants/theme';
 
 export const styles = StyleSheet.create({
     container: {
@@ -41,8 +41,8 @@ export const styles = StyleSheet.create({
 
     textoAba: {
         color: Colors.branco,
-        ...Texto,
-        fontSize: 17
+        ...Titulo,
+        fontSize: 15
     }
 
 });
