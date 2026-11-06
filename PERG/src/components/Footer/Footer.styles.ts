@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { BotaoVerde, Colors, Margem } from '../../constants/theme';
+import { BotaoVerde, Colors, Margem, Texto, Titulo } from '../../constants/theme';
 
 export const styles = StyleSheet.create({
     container: {
@@ -37,16 +37,12 @@ export const styles = StyleSheet.create({
     icone: {
         width: 27,
         height: 27,
-        // tintColor: Colors.verdeEscuro,
     },
 
-    // iconeAtivo: {
-    //     tintColor: Colors.branco,
-    // },
+    textoAba: {
+        color: Colors.branco,
+        ...Titulo,
+        fontSize: 15
+    }
 
-    // labelAtivo: {
-    //     color: Colors.branco,
-    //     fontSize: 14,
-    //     fontWeight: '600',
-    // },
 });
