@@ -4,7 +4,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { RootStackParamList } from "./types";
 import React from "react";
 // import Login from "../pages/login/Login";
-// import Perfil from "../pages/Perfil/perfil";
+import Perfil from "../pages/Perfil/perfil";
 import Historico from "../pages/Historico/historico";
 import Home from "../pages/Home/home";
 
@@ -28,10 +28,10 @@ export default function Routes() {
                     component={Home}
                 />
 
-                {/* <Stack.Screen
+                <Stack.Screen
                     name="Perfil"
                     component={Perfil}
-                />  */}
+                /> 
 
                 <Stack.Screen
                     name="Historico"
