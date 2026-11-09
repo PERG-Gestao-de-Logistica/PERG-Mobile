@@ -67,10 +67,12 @@ export const baseBtn: ViewStyle = {
 
 export const baseImput = {
     borderRadius: 20,
-    width: "100%",
-    display: "flex",
+    width: "100%" as const,
     backgroundColor: Colors.superficie,
     fontFamily: Font.texto,
+    height: 60,
+    paddingHorizontal: 16,
+    fontSize: 20,
 }
 
 export const baseBtnB = {
@@ -83,4 +85,16 @@ export const baseBtnB = {
     justifyContent: "center",
     flexDirection: "row"
 }
+
+export const baseContainer = {
+    flex: 1,
+    backgroundColor: Colors.bg,
+
+}
+
+export const baseEtapas = {
+    margin: 50,
+    
+}
+
 
