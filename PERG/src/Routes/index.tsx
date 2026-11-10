@@ -8,6 +8,7 @@ import Perfil from "../pages/Perfil/perfil";
 import Historico from "../pages/Historico/historico";
 import Home from "../pages/Home/home";
 import Rota from "../pages/Rota/rota";
+import Comprovante from "../pages/Comprovante/comprovante";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -42,6 +43,11 @@ export default function Routes() {
                 <Stack.Screen
                     name="Rota"
                     component={Rota}
+                />
+
+                <Stack.Screen
+                    name="Comprovante"
+                    component={Comprovante}
                 />
 
             </Stack.Navigator>
