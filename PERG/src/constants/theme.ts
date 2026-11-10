@@ -94,7 +94,19 @@ export const baseContainer = {
 
 export const baseEtapas = {
     margin: 50,
+    flex: 1, 
     
+}
+
+export const baseCaixaCodigo = {
+    width: 48,
+    height: 64,
+    borderRadius: 24,
+    backgroundColor: Colors.superficie, 
+    justifyContent: "center" as const,
+    alignItems: "center" as const,
+    borderWidth: 2,
+    borderColor: "transparent",
 }
 
 
