@@ -7,6 +7,7 @@ import React from "react";
 import Perfil from "../pages/Perfil/perfil";
 import Historico from "../pages/Historico/historico";
 import Home from "../pages/Home/home";
+import Rota from "../pages/Rota/rota";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -38,10 +39,10 @@ export default function Routes() {
                     component={Historico}
                 />
 
-                {/* <Stack.Screen
+                <Stack.Screen
                     name="Rota"
                     component={Rota}
-                /> */}
+                />
 
             </Stack.Navigator>
         </NavigationContainer>
