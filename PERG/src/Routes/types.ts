@@ -6,4 +6,5 @@ export type RootStackParamList = {
     Login: undefined;
     Comprovante: undefined;
     Entregue: undefined;
+    Ocorrencia: undefined;
 };

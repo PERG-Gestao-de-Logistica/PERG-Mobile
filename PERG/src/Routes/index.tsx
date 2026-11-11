@@ -10,6 +10,7 @@ import Home from "../pages/Home/home";
 import Rota from "../pages/Rota/rota";
 import Comprovante from "../pages/Comprovante/comprovante";
 import Entregue from "../pages/Entregue/entregue";
+import Ocorrencia from "../pages/Ocorrencia/ocorrencia"
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -54,6 +55,11 @@ export default function Routes() {
                 <Stack.Screen
                     name="Entregue"
                     component={Entregue}
+                />
+
+                <Stack.Screen
+                    name="Ocorrencia"
+                    component={Ocorrencia}
                 />
 
             </Stack.Navigator>
