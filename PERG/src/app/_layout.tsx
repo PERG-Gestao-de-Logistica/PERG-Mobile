@@ -1,4 +1,3 @@
-// src/app/_layout.tsx
 import { Slot } from "expo-router";
 import { useAppFonts } from "../constants/theme"; 
 

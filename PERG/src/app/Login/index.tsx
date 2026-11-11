@@ -45,7 +45,7 @@ export default function Login() {
                 <TouchableOpacity  onPress={() => router.push("/RecuperarSenha")}>
                   <Text style={styles.textoBotao2}>Esqueci a senha</Text>
                 </TouchableOpacity>
-                <TouchableOpacity>
+                <TouchableOpacity onPress={() => router.push("/Cadastro")}>
                   <Text style={styles.textoBotao2}>Cadastre-se</Text>
                 </TouchableOpacity>
               </View>

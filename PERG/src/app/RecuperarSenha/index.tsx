@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { BackHandler, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
-import Etapas from "../../Componentes/etapas";
-import { baseBtn, baseBtnB, baseContainer, baseEtapas, baseImput } from "../../constants/theme";
+import { baseEtapas, baseImput } from "../../constants/theme";
 import { styles } from "./recuperarSenha";
+import Etapas from "../../Componentes/etapas";
 import Codigo from "../../Componentes/codigo";
 
 export default function EsqueciSenha() {
 
-    // isnd
+    
     const router = useRouter();
     const [etapa, setEtapa] = useState(1);
     const [codigo, setCodigo] = useState("");
