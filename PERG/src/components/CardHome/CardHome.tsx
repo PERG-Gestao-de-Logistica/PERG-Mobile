@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { View, Text, Image, TouchableOpacity, Modal, Pressable } from "react-native";
 import { styles } from "./CardHome.styles";
+import { useNavigation } from '@react-navigation/native';
 
 export default function CardHome() {
 
     const [modalVisivel, setModalVisivel] = useState(false);
+    const navigation = useNavigation<any>();
 
     return (
         <View style={styles.card}>
@@ -91,7 +93,7 @@ export default function CardHome() {
                             activeOpacity={0.8}
                             onPress={() => {
                                 setModalVisivel(false);
-                                // incia entrega
+                                navigation.navigate('Rota')
                             }}
                         >
                             <Text style={styles.textoBotao}>
