@@ -35,16 +35,17 @@ export const styles = StyleSheet.create({
 
     titulo: {
         fontFamily: Font.destaque,
-        fontSize: 35,
-        marginTop: 25,
+        fontSize: 45,
+        marginTop: 30,
+        marginBottom: 25,
     },
 
-    
+
 
     instrucao: {
         fontFamily: Font.texto,
         fontSize: 25,
-        marginTop: 10,
+
         marginBottom: 25,
     },
 
@@ -68,6 +69,38 @@ export const styles = StyleSheet.create({
     imputSenhas: {
         marginTop: 20,
         gap: 15,
+    },
+
+    fundo: {
+        flex: 1,
+        backgroundColor: Colors.bg,
+    },
+
+    endereco: {
+        marginBottom: 5,
+    },
+
+    informacaoEndereco: {
+        fontFamily: Font.texto,
+        fontSize: 25,
+        marginTop: 5,
+        marginBottom: 5,
+    },
+
+    imputEndereco: {
+        borderRadius: 20,
+        width: "100%" as const,
+        backgroundColor: Colors.superficie,
+        fontFamily: Font.texto,
+        height: 50,
+        paddingHorizontal: 16,
+        fontSize: 20,
+    },
+
+    imputAlinhado: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        gap: 10
     },
 
 })

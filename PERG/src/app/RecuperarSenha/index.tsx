@@ -8,7 +8,7 @@ import Codigo from "../../Componentes/codigo";
 
 export default function EsqueciSenha() {
 
-    
+
     const router = useRouter();
     const [etapa, setEtapa] = useState(1);
     const [codigo, setCodigo] = useState("");
@@ -49,7 +49,7 @@ export default function EsqueciSenha() {
                 <View style={styles.confirmarCodigo}>
                     <Text style={styles.titulo}>Confirme o código</Text>
                     <View style={styles.confirmarCodigo2}>
-                        <Codigo valor={codigo} aoMudar={setCodigo} />
+                    <Codigo valor={codigo} aoMudar={setCodigo} />
                     </View>
                 </View>
             )}
