@@ -2,18 +2,59 @@ import { useState } from "react";
 import { View, Text, Image, TouchableOpacity, Modal, Pressable } from "react-native";
 import { styles } from "./CardHome.styles";
 import { useNavigation } from '@react-navigation/native';
+import { LerRotaAppDto } from "../../@types/execucao";
 
-export default function CardHome() {
+interface CardHomeProps {
+    rota: LerRotaAppDto;
+    iniciando?: boolean;
+    onIniciarRota: (id: string) => Promise<LerRotaAppDto | null>;
+}
+
+export default function CardHome({ rota, iniciando = false, onIniciarRota }: CardHomeProps) {
 
     const [modalVisivel, setModalVisivel] = useState(false);
     const navigation = useNavigation<any>();
 
+    const qtdParadas = rota.paradas?.length ?? 0;
+
+    const paradasOrdenadas = [...(rota.paradas || [])].sort((a, b) => a.sequencia - b.sequencia);
+    const ultimaParada = paradasOrdenadas.length > 0
+        ? paradasOrdenadas[paradasOrdenadas.length - 1]
+        : null;
+
+    const distanciaFormatada = rota.distanciaPrevistaM != null
+        ? `${(rota.distanciaPrevistaM / 1000).toFixed(0)} km`
+        : '-- km';
+
+    function formatarDuracao(segundos: number | null): string {
+        if (!segundos) return '--';
+        const horas = Math.floor(segundos / 3600);
+        const minutos = Math.floor((segundos % 3600) / 60);
+        return horas > 0 ? `${horas}h${minutos > 0 ? minutos : ''}` : `${minutos} min`;
+    }
+
+    function formatarHorario(dataIso: string | null): string {
+        if (!dataIso) return '--:--';
+        const data = new Date(dataIso);
+        return data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    const horarioColeta = formatarHorario(rota.coletaPrevistaEm);
+
+    async function handleIniciarEntrega() {
+        const rotaAtualizada = await onIniciarRota(rota.id);
+        if (rotaAtualizada) {
+            setModalVisivel(false);
+            navigation.navigate('Rota', { rota: rotaAtualizada });
+        }
+    }
+
     return (
         <View style={styles.card}>
             <View style={styles.cardTexto}>
-                <View style={styles.loja}><Text style={styles.nomeLoja}>... Commerce</Text></View>
-                <View style={styles.tituloCard}><Text style={styles.textoTitulo}>4 paradas  •  Zona Leste</Text></View>
-                <View style={styles.subTituloCard}><Text style={styles.textoSubTitulo}>Atribuída pela operação às 09:45</Text></View>
+                <View style={styles.loja}><Text style={styles.nomeLoja}>{rota.nomeLoja}</Text></View>
+                <View style={styles.tituloCard}><Text style={styles.textoTitulo}>{qtdParadas} {qtdParadas === 1 ? 'parada' : 'paradas'}  •  {rota.codigo}</Text></View>
+                <View style={styles.subTituloCard}><Text style={styles.textoSubTitulo}>Coleta prevista às {horarioColeta}</Text></View>
             </View>
             <TouchableOpacity
                 style={styles.botaoPlay}
@@ -41,7 +82,7 @@ export default function CardHome() {
                     >
                         <View style={styles.cabecalho}>
                             <View style={styles.tituloRota}>
-                                <Text style={styles.codigoRota}>R01</Text>
+                                <Text style={styles.codigoRota}>{rota.codigo}</Text>
 
                                 <Image style={styles.iconePinMapa} source={require('../../../assets/imgs/iconePinMapa.png')} ></Image>
                             </View>
@@ -60,30 +101,30 @@ export default function CardHome() {
                         <View style={styles.endereco}>
                             <Text style={styles.rotulo}>Retirada</Text>
                             <Text style={styles.enderecoTexto}>
-                                Av. dos Ourives, 892
+                                {rota.enderecoColeta}
                             </Text>
                         </View>
 
                         <View style={styles.endereco}>
                             <Text style={styles.rotulo}>Destino final</Text>
                             <Text style={styles.enderecoTexto}>
-                                Rua da Mooca, 109
+                                {ultimaParada?.endereco ?? 'Sem paradas cadastradas'}
                             </Text>
                         </View>
 
                         <View style={styles.informacoesEntrega}>
                             <View style={styles.infoItem}>
-                                <Text style={styles.infoValor}>38 km</Text>
+                                <Text style={styles.infoValor}>{distanciaFormatada}</Text>
                                 <Text style={styles.infoLegenda}>percurso</Text>
                             </View>
 
                             <View style={styles.infoItem}>
-                                <Text style={styles.infoValor}>4h10</Text>
+                                <Text style={styles.infoValor}>{formatarDuracao(rota.duracaoPrevistaS)}</Text>
                                 <Text style={styles.infoLegenda}>estimado</Text>
                             </View>
 
                             <View style={styles.infoItem}>
-                                <Text style={styles.infoValor}>10:00</Text>
+                                <Text style={styles.infoValor}>{horarioColeta}</Text>
                                 <Text style={styles.infoLegenda}>coleta</Text>
                             </View>
                         </View>

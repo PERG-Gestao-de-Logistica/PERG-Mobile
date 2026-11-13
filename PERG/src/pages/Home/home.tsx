@@ -1,66 +1,56 @@
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Text, View, Image, TouchableOpacity, Alert, Animated, PanResponder, ScrollView } from "react-native";
-import { useRef, useState } from 'react';
-import { styles } from "./home.styles"
+import { Text, View, Image, Animated, ScrollView, Pressable, LayoutAnimation, Platform, UIManager, ActivityIndicator } from "react-native";
+import { useRef, useState, useEffect } from 'react';
+import { styles } from "./home.styles";
 import Footer from "../../components/Footer/Footer";
 import CardHome from "../../components/CardHome/CardHome";
+import { useHome } from "../../hooks/useHome";
+
+if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
+    UIManager.setLayoutAnimationEnabledExperimental(true);
+}
 
 export default function Home() {
+    const {
+        rotas,
+        carregando,
+        expedienteAtivo,
+        iniciandoRotaId,
+        alternarJornada,
+        iniciarRota,
+    } = useHome();
 
-    // botao slider do caminhao 
     const [expedienteIniciado, setExpedienteIniciado] = useState(false);
-    const [andando, setAndando] = useState(false);
-
     const posicao = useRef(new Animated.Value(0)).current;
+    const DISTANCIA_MAXIMA = 42;
 
-    const valorAtual = useRef(0);
+    useEffect(() => {
+        setExpedienteIniciado(expedienteAtivo);
+        Animated.spring(posicao, {
+            toValue: expedienteAtivo ? DISTANCIA_MAXIMA : 0,
+            friction: 7,
+            tension: 50,
+            useNativeDriver: true,
+        }).start();
+    }, [expedienteAtivo, posicao]);
 
-    const DISTANCIA_MAXIMA = 50;
+    async function handleToggleExpediente() {
+        const estadoFinal = await alternarJornada();
+        LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+        setExpedienteIniciado(estadoFinal);
 
-    const panResponder = useRef(
-        PanResponder.create({
-            onStartShouldSetPanResponder: () => !expedienteIniciado,
-
-            onMoveShouldSetPanResponder: (_, gesture) =>
-                !expedienteIniciado && Math.abs(gesture.dx) > 3,
-
-            onPanResponderMove: (_, gesture) => {
-                const novaPosicao = Math.max(
-                    0,
-                    Math.min(DISTANCIA_MAXIMA, gesture.dx)
-                );
-
-                valorAtual.current = novaPosicao;
-                posicao.setValue(novaPosicao);
-
-                setAndando(novaPosicao > 0);
-            },
-
-            onPanResponderRelease: () => {
-                if (valorAtual.current >= DISTANCIA_MAXIMA * 0.8) {
-                    Animated.timing(posicao, {
-                        toValue: DISTANCIA_MAXIMA,
-                        duration: 150,
-                        useNativeDriver: true,
-                    }).start(() => {
-                        setExpedienteIniciado(true);
-                    });
-                } else {
-                    Animated.spring(posicao, {
-                        toValue: 0,
-                        useNativeDriver: true,
-                    }).start();
-
-                    valorAtual.current = 0;
-                }
-            },
-        })
-    ).current;
+        Animated.spring(posicao, {
+            toValue: estadoFinal ? DISTANCIA_MAXIMA : 0,
+            friction: 7,
+            tension: 50,
+            useNativeDriver: true,
+        }).start();
+    }
 
     return (
-        <SafeAreaView style={styles.safeArea} >
-
-            <ScrollView style={styles.container}
+        <SafeAreaView style={styles.safeArea}>
+            <ScrollView
+                style={styles.container}
                 showsVerticalScrollIndicator={false}
             >
                 <View style={styles.cabecalho}>
@@ -75,12 +65,18 @@ export default function Home() {
 
                 <View style={styles.expediente}>
                     <View style={styles.conteudoExpediente}>
-                        <Text style={styles.tituloExpediente}>Fora do expediente</Text>
-                        <Text style={styles.textoExpediente}>Inicie a jornada para começar a rota</Text>
+                        <Text style={styles.tituloExpediente}>
+                            {expedienteIniciado ? 'Em expediente' : 'Fora do expediente'}
+                        </Text>
+                        <Text style={styles.textoExpediente}>
+                            {expedienteIniciado
+                                ? 'Jornada iniciada. Bom trabalho!'
+                                : 'Inicie a jornada para começar a rota'}
+                        </Text>
                     </View>
-                    <View style={styles.trilhoExpediente}>
+
+                    <Pressable onPress={handleToggleExpediente} style={styles.trilhoExpediente}>
                         <Animated.View
-                            {...panResponder.panHandlers}
                             style={[
                                 styles.botaoExpediente,
                                 {
@@ -90,7 +86,7 @@ export default function Home() {
                         >
                             <Image
                                 source={
-                                    andando
+                                    expedienteIniciado
                                         ? require('../../../assets/imgs/iconeCaminhaoAndando.png')
                                         : require('../../../assets/imgs/iconeCaminhao.png')
                                 }
@@ -98,22 +94,44 @@ export default function Home() {
                                 resizeMode="contain"
                             />
                         </Animated.View>
-                    </View>
+                    </Pressable>
                 </View>
 
                 <View style={styles.linhaLogo}>
                     <View style={styles.linha} />
 
                     <View style={styles.logo}>
-                        <Image style={styles.logoImg} source={require('../../../assets/imgs/simboloCinza.png')} ></Image>
+                        <Image
+                            style={styles.logoImg}
+                            source={require('../../../assets/imgs/simboloCinza.png')}
+                        />
                     </View>
 
                     <View style={styles.linha} />
                 </View>
 
-                <CardHome></CardHome>
+                {!expedienteIniciado ? (
+                    <View style={styles.semRotasContainer}>
+                        <Text style={styles.semRotasTitulo}>Você está fora do expediente</Text>
+                    </View>
+                ) : carregando ? (
+                    <ActivityIndicator size="large" color="#11C7B1" style={{ marginTop: 24 }} />
+                ) : rotas.length > 0 ? (
+                    rotas.map((rota) => (
+                        <CardHome
+                            key={rota.id}
+                            rota={rota}
+                            iniciando={iniciandoRotaId === rota.id}
+                            onIniciarRota={iniciarRota}
+                        />
+                    ))
+                ) : (
+                    <View style={styles.semRotasContainer}>
+                        <Text style={styles.semRotasTitulo}>Nenhuma rota disponível</Text>
+                    </View>
+                )}
             </ScrollView>
-            <Footer active="Home"/>
+            <Footer active="Home" />
         </SafeAreaView>
-    )
+    );
 }

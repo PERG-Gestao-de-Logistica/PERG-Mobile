@@ -49,17 +49,26 @@ export const styles = StyleSheet.create({
         ...Sombra,
         marginTop: 15,
         marginBottom: 15,
-        flexDirection: 'row'
+        flexDirection: 'row',
+        alignItems: 'center', 
+        justifyContent: 'space-between',
+        paddingHorizontal: 16,
+        paddingVertical: 14
+    },
+
+   conteudoExpediente: {
+        flex: 1,
+        paddingRight: 12,
     },
 
     tituloExpediente: {
         ...Titulo,
-        fontSize: 25
+        fontSize: 23
     },
 
     textoExpediente: {
         ...Texto,
-        fontSize: 15
+        fontSize: 14
     },
 
     trilhoExpediente: {
@@ -67,8 +76,7 @@ export const styles = StyleSheet.create({
         height: 50,
         ...BotaoVerde,
         justifyContent: 'center',
-        alignSelf: 'flex-end',
-        marginLeft: 20,
+        alignItems: 'flex-start',
         padding: 4,
         overflow: 'hidden',
     },
@@ -79,12 +87,6 @@ export const styles = StyleSheet.create({
         ...BotaoVerde,
         alignItems: 'center',
         justifyContent: 'center',
-    },
-
-    iconeCaminhao: {
-        width: 20,
-        height: 20,
-        resizeMode: 'contain',
     },
 
     linhaLogo: {
@@ -106,4 +108,14 @@ export const styles = StyleSheet.create({
         margin: 10,
         resizeMode: 'contain',
     },
+
+    semRotasContainer: {
+        alignItems: 'center',
+    },
+
+    semRotasTitulo: {
+        ...Titulo,
+        fontSize: 25,
+        marginTop: 20
+    }
 })
