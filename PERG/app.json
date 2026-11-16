@@ -18,16 +18,19 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/imgs/logoCinza.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#ffffff",
+        "softwareKeyboardLayoutMode": "resize"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.gzin2007.PERG"
     },
     "web": {
       "favicon": "./assets/imgs/logoCinza.png"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "expo-font"
     ]
   }
 }
