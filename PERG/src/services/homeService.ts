@@ -7,29 +7,28 @@ import {
 } from '../@types/execucao';
 
 export const homeService = {
-    obterJornada: () => {
-        return api<LerJornadaDto | null>('/app/jornada');
+    obterJornada: async () => {
+        const { data } = await api.get<LerJornadaDto | null>('/app/jornada');
+        return data;
     },
 
-    iniciarJornada: () => {
-        return api<RespostaJornadaDto>('/app/jornada/iniciar', {
-            method: 'POST',
-        });
+    iniciarJornada: async () => {
+        const { data } = await api.post<RespostaJornadaDto>('/app/jornada/iniciar');
+        return data;
     },
 
-    encerrarJornada: () => {
-        return api<RespostaJornadaDto>('/app/jornada/encerrar', {
-            method: 'POST',
-        });
+    encerrarJornada: async () => {
+        const { data } = await api.post<RespostaJornadaDto>('/app/jornada/encerrar');
+        return data;
     },
 
-    listarMinhasRotas: () => {
-        return api<LerRotaAppDto[]>('/app/rotas');
+    listarMinhasRotas: async () => {
+        const { data } = await api.get<LerRotaAppDto[]>('/app/rotas');
+        return data;
     },
 
-    iniciarRota: (id: string) => {
-        return api<RespostaRotaDto>(`/app/rotas/${id}/iniciar`, {
-            method: 'POST',
-        });
+    iniciarRota: async (id: string) => {
+        const { data } = await api.post<RespostaRotaDto>(`/app/rotas/${id}/iniciar`);
+        return data;
     },
 };

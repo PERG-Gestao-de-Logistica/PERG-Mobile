@@ -10,19 +10,16 @@ export function useHome() {
     const [carregando, setCarregando] = useState(true);
     const [iniciandoRotaId, setIniciandoRotaId] = useState<string | null>(null);
 
-    // No seu LerJornadaDto, a jornada está ativa se existir e encerradaEm for null
     const expedienteAtivo = Boolean(jornada && !jornada.encerradaEm);
 
     const carregarHome = useCallback(async () => {
         try {
             setCarregando(true);
-            // 1. Verifica primeiro se o entregador já está em jornada
             const dadosJornada = await homeService.obterJornada();
             setJornada(dadosJornada);
 
             const ativo = Boolean(dadosJornada && !dadosJornada.encerradaEm);
 
-            // 2. Só busca as rotas na API se o expediente estiver ativo
             if (ativo) {
                 const dadosRotas = await homeService.listarMinhasRotas();
                 setRotas(dadosRotas || []);
@@ -43,18 +40,15 @@ export function useHome() {
     async function alternarJornada(): Promise<boolean> {
         try {
             if (!expedienteAtivo) {
-                // Inicia a jornada no C#
                 const res = await homeService.iniciarJornada();
                 setJornada(res.jornada);
 
-                // Busca as rotas disponíveis assim que entra em expediente
                 setCarregando(true);
                 const novasRotas = await homeService.listarMinhasRotas();
                 setRotas(novasRotas || []);
 
                 return true;
             } else {
-                // Encerra a jornada no C# e limpa a lista de rotas da tela
                 const res = await homeService.encerrarJornada();
                 setJornada(res.jornada);
                 setRotas([]);
@@ -63,7 +57,7 @@ export function useHome() {
             }
         } catch (error: any) {
             Alert.alert('Atenção', error.message);
-            return expedienteAtivo; // Mantém o estado anterior se der DomainException
+            return expedienteAtivo;
         } finally {
             setCarregando(false);
         }

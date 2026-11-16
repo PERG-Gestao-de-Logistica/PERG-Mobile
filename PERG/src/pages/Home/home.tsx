@@ -11,6 +11,9 @@ if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental
 }
 
 export default function Home() {
+
+    // const { usuario, carregando } = useAuth();
+
     const {
         rotas,
         carregando,
