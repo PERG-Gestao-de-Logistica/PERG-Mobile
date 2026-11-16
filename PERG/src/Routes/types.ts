@@ -4,4 +4,7 @@ export type RootStackParamList = {
     Historico: undefined;
     Perfil: undefined;
     Login: undefined;
+    Comprovante: undefined;
+    Entregue: undefined;
+    Ocorrencia: undefined;
 };
