@@ -1,4 +1,4 @@
-import { Colors, Font, baseBtn } from "../../constants/theme"
+import { Colors, Font, baseBtn, baseImput } from "../../constants/theme"
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
@@ -17,6 +17,7 @@ export const styles = StyleSheet.create({
 
     areaBaixo: {
         marginTop: "auto",
+        paddingTop: 24,
         paddingBottom: 24,
 
     },
@@ -77,12 +78,12 @@ export const styles = StyleSheet.create({
     },
 
     endereco: {
-        marginBottom: 5,
+        marginBottom: 7,
     },
 
     informacaoEndereco: {
         fontFamily: Font.texto,
-        fontSize: 25,
+        fontSize: 22,
         marginTop: 5,
         marginBottom: 5,
     },
@@ -101,6 +102,27 @@ export const styles = StyleSheet.create({
         flexDirection: "row",
         justifyContent: "space-between",
         gap: 10
+    },
+
+    listaVeiculos: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+        gap: 8,
+    },
+    opcaoVeiculo: {
+        ...baseImput,
+        width: "auto",
+        height: 44,
+        paddingHorizontal: 16,
+        justifyContent: "center",
+    },
+    opcaoAtiva: {
+        backgroundColor: Colors.destaque,
+    },
+    textoOpcao: {
+        fontFamily: Font.texto,
+        fontSize: 18,
+        color: Colors.primario,
     },
 
 })
