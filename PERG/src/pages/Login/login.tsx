@@ -1,16 +1,15 @@
-
-
-
 import { useEffect, useState } from "react";
 import { Image, Keyboard, KeyboardAvoidingView, ScrollView, Text, TextInput, TouchableOpacity, View, } from "react-native";
 import { baseContainer, baseImput } from "../../constants/theme";
-import { styles } from "./login";
+import { styles } from "./login.styles";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
+import { useNavigation } from "@react-navigation/native";
 
 export default function Login() {
 
   const [tecladoAberto, setTecladoAberto] = useState(false);
+  const navigation = useNavigation<any>();
 
   useEffect(() => {
     const abrir = Keyboard.addListener("keyboardDidShow", () => setTecladoAberto(true));
@@ -38,11 +37,14 @@ export default function Login() {
             <View style={styles.areaLogin}>
               <TextInput style={baseImput} placeholder="Digite seu e-mail" />
               <TextInput style={baseImput} placeholder="Digite sua senha" secureTextEntry />
-              <TouchableOpacity style={styles.btn}>
+              <TouchableOpacity
+                style={styles.btn}
+                onPress={() => navigation.navigate('Home')}
+              >
                 <Text style={styles.textoBotao}>Entrar</Text>
               </TouchableOpacity>
               <View style={styles.esqueciCadastro}>
-                <TouchableOpacity  onPress={() => router.push("/RecuperarSenha")}>
+                <TouchableOpacity onPress={() => router.push("/RecuperarSenha")}>
                   <Text style={styles.textoBotao2}>Esqueci a senha</Text>
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => router.push("/Cadastro")}>

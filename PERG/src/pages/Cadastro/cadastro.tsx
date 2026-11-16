@@ -1,14 +1,16 @@
 import { View, Text, TouchableOpacity, BackHandler, TextInput, Image } from "react-native";
 import { useEffect, useState } from "react";
 import { baseEtapas, baseImput } from "../../constants/theme";
-import { styles } from "./cadastro";
+import { styles } from "./cadastro.styles";
 import { router } from "expo-router";
 import Etapas from "../../Componentes/etapas";
 import Codigo from "../../Componentes/codigo";
 import Rolagem from "../../Componentes/rolagem";
-
+import { useNavigation } from "@react-navigation/native";
 
 export default function Cadastro() {
+
+    const navigation = useNavigation<any>();
 
     const [etapa, setEtapa] = useState(1);
     const [codigo, setCodigo] = useState("");
@@ -251,7 +253,7 @@ export default function Cadastro() {
                         )}
 
                         {etapa === 10 && (
-                            <TouchableOpacity style={styles.btn} onPress={() => router.replace("/Login")}>
+                            <TouchableOpacity style={styles.btn} onPress={() => navigation.navigate('Login')}>
                                 <Text style={styles.textoBotao}>Continuar</Text>
                             </TouchableOpacity>
                         )}

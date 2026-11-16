@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import { BackHandler, Text, TextInput, TouchableOpacity, View } from "react-native";
-import { useRouter } from "expo-router";
 import { baseEtapas, baseImput } from "../../constants/theme";
 import { styles } from "./recuperarSenha";
 import Etapas from "../../Componentes/etapas";
 import Codigo from "../../Componentes/codigo";
+import { useNavigation } from "@react-navigation/native";
+import { router } from "expo-router";
 
 export default function EsqueciSenha() {
 
+    const navigation = useNavigation<any>();
 
-    const router = useRouter();
     const [etapa, setEtapa] = useState(1);
     const [codigo, setCodigo] = useState("");
 
@@ -81,7 +82,7 @@ export default function EsqueciSenha() {
                 )}
 
                 {etapa === 3 && (
-                    <TouchableOpacity style={styles.btn} onPress={() => router.replace("/Login")}>
+                    <TouchableOpacity style={styles.btn} onPress={() => navigation.navigate('Login')}>
                         <Text style={styles.textoBotao}>Continuar</Text>
                     </TouchableOpacity>
                 )}
