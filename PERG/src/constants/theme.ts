@@ -1,6 +1,30 @@
 import { useFonts } from "expo-font";
 import { ViewStyle } from "react-native"
 
+//============================================================
+// FONTES 
+//============================================================
+
+// export const Font = {
+
+//     destaque: "outfit_SemiBold",
+//     texto: "urbanist"
+// }
+
+export const Font = {
+    destaque: "destaque", // Fonte de títulos
+    texto: "texto",       // Fonte de textos comuns
+};
+
+export function useAppFonts() {
+    return useFonts({
+        [Font.destaque]: require("../../assets/fonts/Outfit-SemiBold.ttf"),
+        [Font.texto]: require("../../assets/fonts/Urbanist-Light.ttf"),
+    });
+}
+
+// CORES
+
 export const Colors = {
     fundoClaro: "#EFF5F9", //bg
     verdeEscuro: "#004146", // primario
@@ -41,41 +65,22 @@ export const BotaoVerde = {
 export const TextoBotaoVerde = {
     fontWeight: 'bold',
     color: "#004146",
+    fontFamily: Font.texto
 }
 
 export const Titulo = {
     fontWeight: 'bold',
+    fontFamily: Font.destaque
 }
 
 export const Texto = {
     fontWeight: 'light',
+    fontFamily: Font.texto
 }
 
 export const Margem = {
     marginLeft: 15,
     marginRight: 15
-}
-
-//============================================================
-// FONTES 
-//============================================================
-
-// export const Font = {
-
-//     destaque: "outfit_SemiBold",
-//     texto: "urbanist"
-// }
-
-export const Font = {
-    destaque: "destaque", // Fonte de títulos
-    texto: "texto",       // Fonte de textos comuns
-};
-
-export function useAppFonts() {
-    return useFonts({
-        [Font.destaque]: require("../../assets/fonts/Outfit-SemiBold.ttf"),
-        [Font.texto]: require("../../assets/fonts/Urbanist-Light.ttf"),
-    });
 }
 
 // ===========================================================

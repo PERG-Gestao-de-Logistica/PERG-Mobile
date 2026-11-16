@@ -1,0 +1,151 @@
+import { StyleSheet } from 'react-native';
+import { BotaoVerde, Colors, Margem, Sombra, Texto, TextoBotaoVerde, Titulo } from '../../constants/theme';
+
+export const styles = StyleSheet.create({
+    safeArea: {
+        backgroundColor: Colors.fundoClaro,
+        flex: 1
+    },
+
+    container: {
+        ...Margem,
+        paddingTop: 20,
+    },
+
+    cabecalho: {
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        gap: 5
+    },
+
+    avatarPerfil: {
+        ...BotaoVerde,
+        width: 90,
+        height: 90,
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+
+    textoPerfil: {
+        ...TextoBotaoVerde,
+        fontSize: 30
+    },
+
+    nome: {
+        ...Titulo,
+        fontSize: 30
+    },
+
+    veiculo: {
+        ...Texto,
+        fontSize: 20,
+        marginBottom: 20
+    },
+
+    informacoes: {
+        ...BotaoVerde,
+        height: 100,
+        width: '100%',
+        flexDirection: 'row',
+        justifyContent: 'space-around',
+        marginBottom: 20
+    },
+
+    info: {
+        marginTop: 17,
+        alignItems: 'center'
+    },
+
+    principal: {
+        ...TextoBotaoVerde,
+        fontSize: 28,
+    },
+
+    secundaria: {
+        ...Texto,
+        fontSize: 15
+    },
+
+    cardEmpresa: {
+        ...BotaoVerde,
+        height: 80,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'flex-start',
+        padding: 20,
+        marginBottom: 30
+    },
+
+    imagemEmpresa: {
+        backgroundColor: Colors.verde,
+        width: 60,
+        height: 60,
+        borderRadius: 20,
+        justifyContent: 'center',
+        marginRight: 10
+    },
+
+    iconeEmpresa: {
+        width: 30,
+        height: 30,
+        alignSelf: 'center'
+    },
+
+    conteudoEmpresa: {  
+        gap: 2
+    },
+
+    tituloEmpresa: {
+        ...Titulo,
+        fontSize: 18
+    },
+
+    textoEmpresa: {
+        ...Texto,
+        fontSize: 13
+    },
+
+    cardInfo: {
+        ...Sombra,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-around',
+        marginBottom: 15
+    },
+
+    tituloCard: {
+        ...Titulo,
+        fontSize: 16
+    },
+
+    textoCard: {
+        ...Texto,
+        fontSize: 13
+    },
+
+    validacaoCard: {
+        ...BotaoVerde,
+        width: 80,
+        height: 20,
+        justifyContent: 'center',
+    },
+
+    textoValidacao: {
+        ...TextoBotaoVerde,
+        alignSelf: 'center',
+        fontSize: 13
+    },
+
+    sair: {
+        flexDirection: 'row',
+        margin: 5,
+        gap: 5,
+        alignItems: 'center'
+    },
+
+    textoSair: {
+        ...Titulo,
+        color: '#A60000',
+    },
+
+})
