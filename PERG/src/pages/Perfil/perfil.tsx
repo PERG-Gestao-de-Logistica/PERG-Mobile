@@ -1,9 +1,13 @@
 import { SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "./perfil.styles";
-import { Image, ScrollView, Text, View } from "react-native";
+import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import Footer from "../../components/Footer/Footer";
+import { useNavigation } from "@react-navigation/native";
 
 export default function Perfil() {
+
+    const navigation = useNavigation<any>();
+
     return (
         <SafeAreaView style={styles.safeArea} >
 
@@ -79,7 +83,7 @@ export default function Perfil() {
                         <Image style={styles.iconeCard} source={require('../../../assets/imgs/iconePix.png')}></Image>
                         <View style={styles.conteudoCard}>
                             <Text style={styles.tituloCard}>Pix</Text>
-                            <Text style={styles.textoCard}>Chave para pagamento pelo app</Text>
+                            <Text style={styles.textoCard}>Seu pagamento pelo app</Text>
                         </View>
                         <View style={styles.validacaoCard}>
                             <Text style={styles.textoValidacao}>Validado</Text>
@@ -89,8 +93,14 @@ export default function Perfil() {
                 </View>
 
                 <View style={styles.sair}>
-                    <Image style={styles.iconeSair} source={require('../../../assets/imgs/iconeX.png')}></Image>
-                    <Text style={styles.textoSair}>Sair</Text>
+                    <TouchableOpacity
+                        style={styles.botaoSair}
+                        onPress={() => {
+                            navigation.navigate("Login")
+                        }}>
+                        <Image style={styles.iconeSair} source={require('../../../assets/imgs/iconeX.png')}></Image>
+                        <Text style={styles.textoSair}>Sair</Text>
+                    </TouchableOpacity>
                 </View>
 
             </ScrollView >

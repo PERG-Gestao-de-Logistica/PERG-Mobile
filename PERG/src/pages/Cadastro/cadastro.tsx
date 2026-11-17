@@ -2,7 +2,6 @@ import { View, Text, TouchableOpacity, BackHandler, TextInput, Image } from "rea
 import { useEffect, useState } from "react";
 import { baseEtapas, baseImput } from "../../constants/theme";
 import { styles } from "./cadastro.styles";
-import { router } from "expo-router";
 import Etapas from "../../Componentes/etapas";
 import Codigo from "../../Componentes/codigo";
 import Rolagem from "../../Componentes/rolagem";
@@ -22,7 +21,7 @@ export default function Cadastro() {
         if (etapa > 1) {
             setEtapa(etapa - 1);
         } else {
-            router.back();
+            navigation.goBack();
         }
     }
 

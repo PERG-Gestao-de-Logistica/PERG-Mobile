@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
 import { BackHandler, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { baseEtapas, baseImput } from "../../constants/theme";
-import { styles } from "./recuperarSenha";
 import Etapas from "../../Componentes/etapas";
 import Codigo from "../../Componentes/codigo";
 import { useNavigation } from "@react-navigation/native";
-import { router } from "expo-router";
+import { styles } from "./recuperarSenha.styles";
 
 export default function EsqueciSenha() {
 
@@ -14,11 +13,11 @@ export default function EsqueciSenha() {
     const [etapa, setEtapa] = useState(1);
     const [codigo, setCodigo] = useState("");
 
-    function voltar() {
+    function voltar() {a
         if (etapa > 1) {
             setEtapa(etapa - 1);
         } else {
-            router.back();
+            navigation.goBack();
         }
     }
 

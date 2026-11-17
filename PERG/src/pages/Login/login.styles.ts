@@ -6,30 +6,33 @@ export const styles = StyleSheet.create({
     container: {
         flex: 1,
     },
+
     btn: {
         ...baseBtn,
         backgroundColor: Colors.verdeDestaque,
         color: Colors.verdeEscuro
-
     },
 
     textoBotao: {
-        fontSize: 30,
+        fontSize: 29,
         color: Colors.verdeEscuro,
         fontFamily: Font.destaque
     },
+
     areaLogin: {
         margin: 20,
         flexDirection: "column",
         gap: 15,
 
     },
+
     textoBotao2: {
-        fontSize: 20,
+        fontSize: 19,
         color: Colors.verdeEscuro,
         fontFamily: Font.destaque,
         marginVertical: 20,
     },
+
     esqueciCadastro: {
         flexDirection: "row",
         justifyContent: "space-between",

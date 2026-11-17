@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { BotaoVerde, Colors, Margem, Sombra, Texto, Titulo } from '../../constants/theme';
+import { BotaoVerde, Colors, Margem, Sombra, Texto, TextoBotaoVerde, Titulo } from '../../constants/theme';
 
 export const styles = StyleSheet.create({
     safeArea: {
@@ -8,7 +8,8 @@ export const styles = StyleSheet.create({
     },
 
     container: {
-        ...Margem
+        ...Margem,
+        paddingTop: 20
     },
 
     cabecalho: {
@@ -62,6 +63,84 @@ export const styles = StyleSheet.create({
         fontSize: 20,
     },
 
+    overlay: {
+        flex: 1,
+        backgroundColor: 'rgba(0, 0, 0, 0.20)', // desfoca o fundo enquanto o modal estiver aberto
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingHorizontal: 20,
+    },
+
+    modal: {
+        width: '100%',
+        maxWidth: 340,
+        height: 450,
+        
+        ...Sombra
+    },
+
+    cabecalhoSaque: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 5,
+        marginBottom: 30,
+    },
+
+    tituloSaque: {
+        flexDirection: 'row',
+        marginRight: 85,
+        marginTop: 5,
+        gap: 5,
+    },
+
+    textoSaque: {
+        ...Titulo,
+        color: Colors.verdeEscuro,
+        fontSize: 27
+    },
+
+    botaoFechar: {
+        width: 40,
+        height: 40,
+        borderRadius: 20,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+
+    areaInput: {
+        marginBottom: 37,
+        gap: 7
+    },
+
+    rotulo: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: Colors.preto,
+    },
+
+    informe: {
+        ...Sombra,
+        width: '95%',
+        height: 30,
+        padding: 7
+    },
+
+    valorTotal: {
+        fontSize: 17
+    },
+
+    botaoSacar: {
+        ...BotaoVerde,
+        width: '95%',
+        height: 50,
+        alignItems: 'center'
+    },
+
+    textoBotao: {
+        fontSize: 20,
+        ...TextoBotaoVerde
+    },
+
     linhaLogo: {
         flexDirection: 'row',
         justifyContent: 'center',
@@ -79,6 +158,7 @@ export const styles = StyleSheet.create({
         width: 50,
         height: 50,
         margin: 10,
+        marginBottom: 5,
         resizeMode: 'contain',
     },
 
@@ -124,9 +204,9 @@ export const styles = StyleSheet.create({
     cabecalhoSemana: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        
-        marginBottom: 20,
-        
+
+        marginBottom: 10,
+
     },
 
     textoSemana: {

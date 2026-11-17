@@ -18,7 +18,7 @@ export const Font = {
 
 export function useAppFonts() {
     return useFonts({
-        [Font.destaque]: require("../../assets/fonts/Outfit-SemiBold.ttf"),
+        [Font.destaque]: require('../../assets/fonts/Outfit-SemiBold.ttf'),
         [Font.texto]: require("../../assets/fonts/Urbanist-Light.ttf"),
     });
 }
@@ -63,18 +63,15 @@ export const BotaoVerde = {
 }
 
 export const TextoBotaoVerde = {
-    fontWeight: 'bold',
     color: "#004146",
-    fontFamily: Font.texto
+    fontFamily: Font.destaque
 }
 
 export const Titulo = {
-    fontWeight: 'bold',
     fontFamily: Font.destaque
 }
 
 export const Texto = {
-    fontWeight: 'light',
     fontFamily: Font.texto
 }
 
@@ -86,7 +83,6 @@ export const Margem = {
 // ===========================================================
 // 1. COMPONENTES
 // ===========================================================
-
 
 export const baseBtn: ViewStyle = {
 
@@ -127,13 +123,11 @@ export const baseBtnB = {
 export const baseContainer = {
     flex: 1,
     backgroundColor: Colors.fundoClaro,
-
 }
 
 export const baseEtapas = {
     margin: 50,
     flex: 1, 
-    
 }
 
 export const baseCaixaCodigo = {

@@ -22,7 +22,11 @@ export default function Routes() {
         <NavigationContainer>
             <Stack.Navigator
                 initialRouteName="Login"
-                screenOptions={{ headerShown: false }}
+                screenOptions={{
+                headerShown: false,
+                animation: 'fade', 
+                animationDuration: 250
+            }}
             >
                 <Stack.Screen
                     name="Login"

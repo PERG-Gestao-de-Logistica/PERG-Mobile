@@ -3,7 +3,6 @@ import { Image, Keyboard, KeyboardAvoidingView, ScrollView, Text, TextInput, Tou
 import { baseContainer, baseImput } from "../../constants/theme";
 import { styles } from "./login.styles";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter } from "expo-router";
 import { useNavigation } from "@react-navigation/native";
 
 export default function Login() {
@@ -19,8 +18,6 @@ export default function Login() {
       fechar.remove();
     };
   }, []);
-
-  const router = useRouter();
 
   return (
 
@@ -44,10 +41,10 @@ export default function Login() {
                 <Text style={styles.textoBotao}>Entrar</Text>
               </TouchableOpacity>
               <View style={styles.esqueciCadastro}>
-                <TouchableOpacity onPress={() => router.push("/RecuperarSenha")}>
+                <TouchableOpacity onPress={() => navigation.navigate('RecuperarSenha')}>
                   <Text style={styles.textoBotao2}>Esqueci a senha</Text>
                 </TouchableOpacity>
-                <TouchableOpacity onPress={() => router.push("/Cadastro")}>
+                <TouchableOpacity onPress={() => navigation.navigate('Cadastro')}>
                   <Text style={styles.textoBotao2}>Cadastre-se</Text>
                 </TouchableOpacity>
               </View>

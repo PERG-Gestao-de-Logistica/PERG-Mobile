@@ -115,12 +115,12 @@ export const styles = StyleSheet.create({
 
     tituloCard: {
         ...Titulo,
-        fontSize: 16
+        fontSize: 17
     },
 
     textoCard: {
         ...Texto,
-        fontSize: 13
+        fontSize: 15
     },
 
     validacaoCard: {
@@ -136,7 +136,7 @@ export const styles = StyleSheet.create({
         fontSize: 13
     },
 
-    sair: {
+    botaoSair: {
         flexDirection: 'row',
         margin: 5,
         gap: 5,

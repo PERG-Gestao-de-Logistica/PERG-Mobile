@@ -68,7 +68,7 @@ export const styles = StyleSheet.create({
 
     textoExpediente: {
         ...Texto,
-        fontSize: 14
+        fontSize: 15
     },
 
     trilhoExpediente: {
