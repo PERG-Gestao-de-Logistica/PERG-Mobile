@@ -1,128 +1,118 @@
+// src/pages/Rota/rota.tsx
 import React, { useState } from 'react';
-import { View, Text, Modal, TouchableOpacity, ScrollView, Pressable, StatusBar, Image } from 'react-native';
+import { ActivityIndicator, Image, Modal, Pressable, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import MapView, { Marker, Polyline } from 'react-native-maps';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import Footer from '../../components/Footer/Footer';
+import { useRota } from '../../hooks/useRota';
+import { LerParadaAppDto } from '../../@types/rota';
 import { styles } from './rota.styles';
-import { useNavigation } from '@react-navigation/native';
+// Dentro do export default function Rota()
+import { useRastreamentoGps } from '../../hooks/useRastreamentoGps';
 
-type Entrega = {
-    id: number;
-    nome: string;
-    endereco: string;
-    pedido: string;
-    peso: string;
-    horario: string;
-    latitude: number;
-    longitude: number;
-    observacao: string;
-};
-
-const entregas: Entrega[] = [
-    {
-        id: 1,
-        nome: 'Maria do Rosário',
-        endereco: 'Rua Antônio, 500 - Vila das Mercês',
-        pedido: '#99999',
-        peso: '3 kg',
-        horario: '9 min',
-        latitude: -23.612,
-        longitude: -46.612,
-        observacao: 'Portaria 24h. Deixar com o porteiro caso ausente.',
-    },
-    {
-        id: 2,
-        nome: 'Maria do Rosário',
-        endereco: 'Rua Antônio, 500 - Vila das Mercês',
-        pedido: '#99998',
-        peso: '2 kg',
-        horario: '10 min',
-        latitude: -23.618,
-        longitude: -46.620,
-        observacao: 'Confirmar o recebimento com o cliente.',
-    },
-    {
-        id: 3,
-        nome: 'Maria do Rosário',
-        endereco: 'Rua Antônio, 500 - Vila das Mercês',
-        pedido: '#99997',
-        peso: '1 kg',
-        horario: '14 min',
-        latitude: -23.624,
-        longitude: -46.615,
-        observacao: 'Entregar diretamente ao destinatário.',
-    },
-    {
-        id: 4,
-        nome: 'Maria do Rosário',
-        endereco: 'Rua Antônio, 500 - Vila das Mercês',
-        pedido: '#99996',
-        peso: '4 kg',
-        horario: '16 min',
-        latitude: -23.630,
-        longitude: -46.625,
-        observacao: 'Verificar o número do apartamento.',
-    },
-    {
-        id: 5,
-        nome: 'Maria do Rosário',
-        endereco: 'Rua Antônio, 500 - Vila das Mercês',
-        pedido: '#99995',
-        peso: '3 kg',
-        horario: '20 min',
-        latitude: -23.635,
-        longitude: -46.617,
-        observacao: 'Solicitar confirmação da entrega.',
-    },
-];
+// ...
 
 export default function Rota() {
     const navigation = useNavigation<any>();
-    const [modal, setModal] = useState<'rotas' | 'detalhes' | null>(null);
-    const [entregaSelecionada, setEntregaSelecionada] =
-        useState<Entrega>(entregas[0]);
+    const route = useRoute<any>();
+    const rotaIdParam = route.params?.rotaId;
 
-    function abrirDetalhes(entrega: Entrega) {
-        setEntregaSelecionada(entrega);
+    const {
+        rota,
+        paradas,
+        paradaSelecionada,
+        setParadaSelecionada,
+        carregando,
+        processando,
+        handleIniciarRota,
+    } = useRota(rotaIdParam);
+
+    const { localizacaoAtual } = useRastreamentoGps({
+        ativo: !!rota,
+        intervaloEnvioMs: 15000,
+    });
+
+    const [modal, setModal] = useState<'rotas' | 'detalhes' | null>(null);
+
+    function abrirDetalhes(parada: LerParadaAppDto) {
+        setParadaSelecionada(parada);
         setModal('detalhes');
+    }
+
+    function formatarEndereco(p: LerParadaAppDto) {
+        const rua = [p.logradouro, p.numero].filter(Boolean).join(', ');
+        return [rua, p.bairro].filter(Boolean).join(' - ') || 'Endereço não informado';
+    }
+
+    function formatarHorario(dataIso?: string | null) {
+        if (!dataIso) return '--:--';
+        const data = new Date(dataIso);
+        if (isNaN(data.getTime())) return '--:--';
+        return data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    const paradasComCoordenadas = paradas.filter(
+        (p) => p.latitude != null && p.longitude != null
+    );
+
+    const regiaoInicial =
+        paradasComCoordenadas.length > 0
+            ? {
+                latitude: Number(paradasComCoordenadas[0].latitude),
+                longitude: Number(paradasComCoordenadas[0].longitude),
+                latitudeDelta: 0.045,
+                longitudeDelta: 0.045,
+            }
+            : {
+                latitude: -23.622,
+                longitude: -46.620,
+                latitudeDelta: 0.045,
+                longitudeDelta: 0.045,
+            };
+
+    if (carregando) {
+        return (
+            <View style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
+                <ActivityIndicator size="large" color="#03BFB5" />
+                <Text style={{ marginTop: 12 }}>Carregando rota...</Text>
+                <Footer active="Rota" />
+            </View>
+        );
     }
 
     return (
         <View style={styles.container}>
-
-            {/* mapa */}
+            {/* Mapa */}
             <MapView
                 style={styles.mapa}
-                initialRegion={{
-                    latitude: -23.622,
-                    longitude: -46.620,
-                    latitudeDelta: 0.045,
-                    longitudeDelta: 0.045,
-                }}
+                initialRegion={regiaoInicial}
+                showsUserLocation={true}
+                showsMyLocationButton={true}
             >
-                <Polyline
-                    coordinates={entregas.map((entrega) => ({
-                        latitude: entrega.latitude,
-                        longitude: entrega.longitude,
-                    }))}
-                    strokeColor="#03BFB5"
-                    strokeWidth={4}
-                />
+                {paradasComCoordenadas.length > 1 && (
+                    <Polyline
+                        coordinates={paradasComCoordenadas.map((p) => ({
+                            latitude: Number(p.latitude),
+                            longitude: Number(p.longitude),
+                        }))}
+                        strokeColor="#03BFB5"
+                        strokeWidth={4}
+                    />
+                )}
 
-                {entregas.map((entrega) => (
+                {paradasComCoordenadas.map((parada) => (
                     <Marker
-                        key={entrega.id}
+                        key={parada.id}
                         coordinate={{
-                            latitude: entrega.latitude,
-                            longitude: entrega.longitude,
+                            latitude: Number(parada.latitude),
+                            longitude: Number(parada.longitude),
                         }}
-                        title={entrega.nome}
-                        description={entrega.endereco}
-                        onPress={() => abrirDetalhes(entrega)}
+                        title={parada.clienteNome}
+                        description={formatarEndereco(parada)}
+                        onPress={() => abrirDetalhes(parada)}
                     >
                         <View style={styles.marcador}>
-                            <Text style={styles.numeroMarcador}>
-                                {entrega.id}
-                            </Text>
+                            <Text style={styles.numeroMarcador}>{parada.sequencia}</Text>
                         </View>
                     </Marker>
                 ))}
@@ -133,11 +123,11 @@ export default function Rota() {
                 onPress={() => setModal('rotas')}
             >
                 <Text style={styles.textoBotaoRotas}>
-                    ☷  Ver rotas ({entregas.length})
+                    ☷  Ver rotas ({paradas.length})
                 </Text>
             </TouchableOpacity>
 
-            {/* modal */}
+            {/* Modal */}
             <Modal
                 visible={modal !== null}
                 transparent
@@ -156,7 +146,6 @@ export default function Rota() {
                             modal === 'detalhes' && styles.modalDetalhes,
                         ]}
                     >
-
                         <View style={styles.indicador} />
 
                         {modal === 'rotas' ? (
@@ -164,17 +153,18 @@ export default function Rota() {
                                 <View style={styles.cabecalho}>
                                     <View>
                                         <Text style={styles.titulo}>
-                                            Rotas
+                                            {rota ? `Rota ${rota.codigo}` : 'Rotas'}
                                         </Text>
                                         <Text style={styles.subtitulo}>
-                                            {entregas.length} entregas
+                                            {paradas.length} entregas
                                         </Text>
                                     </View>
 
-                                    <TouchableOpacity
-                                        onPress={() => setModal(null)}
-                                    >
-                                        <Image source={require('../../../assets/imgs/iconeX.png')} style={styles.fechar}></Image>
+                                    <TouchableOpacity onPress={() => setModal(null)}>
+                                        <Image
+                                            source={require('../../../assets/imgs/iconeX.png')}
+                                            style={styles.fechar}
+                                        />
                                     </TouchableOpacity>
                                 </View>
 
@@ -182,19 +172,15 @@ export default function Rota() {
                                     showsVerticalScrollIndicator={false}
                                     contentContainerStyle={styles.lista}
                                 >
-                                    {entregas.map((entrega) => (
+                                    {paradas.map((parada) => (
                                         <TouchableOpacity
-                                            key={entrega.id}
+                                            key={parada.id}
                                             style={styles.itemRota}
-                                            onPress={() =>
-                                                abrirDetalhes(entrega)
-                                            }
+                                            onPress={() => abrirDetalhes(parada)}
                                         >
                                             <View style={styles.numeroRota}>
-                                                <Text
-                                                    style={styles.numeroTexto}
-                                                >
-                                                    {entrega.id}
+                                                <Text style={styles.numeroTexto}>
+                                                    {parada.sequencia}
                                                 </Text>
                                             </View>
 
@@ -203,65 +189,74 @@ export default function Rota() {
                                                     style={styles.nomeCliente}
                                                     numberOfLines={1}
                                                 >
-                                                    {entrega.nome}
+                                                    {parada.clienteNome}
                                                 </Text>
 
                                                 <Text
                                                     style={styles.endereco}
                                                     numberOfLines={1}
                                                 >
-                                                    {entrega.endereco}
+                                                    {formatarEndereco(parada)}
                                                 </Text>
                                             </View>
 
                                             <View style={styles.tempo}>
                                                 <Text style={styles.tempoTexto}>
-                                                    {entrega.horario}
+                                                    {formatarHorario(parada.chegadaPrevista)}
                                                 </Text>
                                             </View>
                                         </TouchableOpacity>
                                     ))}
                                 </ScrollView>
 
-                                <TouchableOpacity
-                                    style={styles.botaoIniciar}
-                                    onPress={() =>
-                                        abrirDetalhes(entregas[0])
-                                    }
-                                >
-                                    <Image source={require('../../../assets/imgs/iconeCaminhaoAndando.png')}></Image>
-                                    <Text style={styles.textoBotao}>
-                                        Iniciar rota
-                                    </Text>
-                                </TouchableOpacity>
+                                {paradas.length > 0 && (
+                                    <TouchableOpacity
+                                        style={styles.botaoIniciar}
+                                        disabled={processando}
+                                        onPress={async () => {
+                                            const iniciou = await handleIniciarRota();
+                                            if (iniciou) {
+                                                abrirDetalhes(paradas[0]);
+                                            }
+                                        }}
+                                    >
+                                        <Image
+                                            source={require('../../../assets/imgs/iconeCaminhaoAndando.png')}
+                                        />
+                                        <Text style={styles.textoBotao}>
+                                            {processando ? 'Iniciando...' : 'Iniciar rota'}
+                                        </Text>
+                                    </TouchableOpacity>
+                                )}
                             </>
-                        ) : modal === 'detalhes' ? (
+                        ) : modal === 'detalhes' && paradaSelecionada ? (
                             <>
                                 <View style={styles.cabecalhoDetalhes}>
                                     <Text style={styles.subtitulo}>
-                                        Parada {entregaSelecionada.id} de{' '}
-                                        {entregas.length} - Pedido{' '}
-                                        {entregaSelecionada.pedido}
+                                        Parada {paradaSelecionada.sequencia} de{' '}
+                                        {paradas.length} - Pedido #{paradaSelecionada.numeroPedido}
                                     </Text>
 
-                                    <TouchableOpacity
-                                        onPress={() => setModal(null)}
-                                    >
-                                        <Image source={require('../../../assets/imgs/iconeX.png')} style={styles.fechar}></Image>
+                                    <TouchableOpacity onPress={() => setModal(null)}>
+                                        <Image
+                                            source={require('../../../assets/imgs/iconeX.png')}
+                                            style={styles.fechar}
+                                        />
                                     </TouchableOpacity>
                                 </View>
 
                                 <Text style={styles.tituloDetalhes}>
-                                    {entregaSelecionada.nome}
+                                    {paradaSelecionada.clienteNome}
                                 </Text>
 
                                 <Text style={styles.enderecoDetalhes}>
-                                    {entregaSelecionada.endereco}
+                                    {formatarEndereco(paradaSelecionada)}
                                 </Text>
 
                                 <View style={styles.etiqueta}>
                                     <Text style={styles.textoEtiqueta}>
-                                        1 volume - {entregaSelecionada.peso}
+                                        {paradaSelecionada.volumes}{' '}
+                                        {paradaSelecionada.volumes === 1 ? 'volume' : 'volumes'}
                                     </Text>
                                 </View>
 
@@ -272,7 +267,8 @@ export default function Rota() {
                                     />
 
                                     <Text style={styles.textoObservacao}>
-                                        {entregaSelecionada.observacao}
+                                        {paradaSelecionada.observacao ||
+                                            'Confirmar o recebimento com o cliente.'}
                                     </Text>
                                 </View>
 
@@ -280,7 +276,11 @@ export default function Rota() {
                                     <TouchableOpacity
                                         style={styles.botaoOcorrencia}
                                         onPress={() => {
-                                            navigation.navigate("Ocorrencia")
+                                            setModal(null);
+                                            navigation.navigate('Ocorrencia', {
+                                                paradaId: paradaSelecionada.id,
+                                                pedidoNumero: paradaSelecionada.numeroPedido,
+                                            });
                                         }}
                                     >
                                         <Text style={styles.textoOcorrencia}>
@@ -291,7 +291,12 @@ export default function Rota() {
                                     <TouchableOpacity
                                         style={styles.botaoEntregar}
                                         onPress={() => {
-                                            navigation.navigate("Comprovante")
+                                            setModal(null);
+                                            navigation.navigate('Comprovante', {
+                                                paradaId: paradaSelecionada.id,
+                                                pedidoNumero: paradaSelecionada.numeroPedido,
+                                                clienteNome: paradaSelecionada.clienteNome,
+                                            });
                                         }}
                                     >
                                         <Text style={styles.textoAcao}>

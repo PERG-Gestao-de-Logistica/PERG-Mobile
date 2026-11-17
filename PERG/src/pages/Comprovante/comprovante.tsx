@@ -1,114 +1,87 @@
-import { TextInput, Text, SafeAreaView, TouchableOpacity, Image, View, Alert } from "react-native"
-import { styles } from "./comprovante.styles"
-import { useState } from "react";
-import * as ImagePicker from "expo-image-picker";
-import { useNavigation } from '@react-navigation/native';
+import React from 'react';
+import { Image, SafeAreaView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useComprovante } from '../../hooks/useComprovante';
+import { ComprovanteRouteParams } from '../../@types/comprovante';
+import { styles } from './comprovante.styles';
 
 export default function Comprovante() {
-
     const navigation = useNavigation<any>();
-    // const [imagem, setImagem] = useState<ImagemUpload | null>(null);
+    const route = useRoute<any>();
+    const params = (route.params || {}) as ComprovanteRouteParams;
 
-    // async function tirarFoto() {
-    //     const { granted } = await ImagePicker.requestCameraPermissionsAsync();
-
-    //     if (!granted) {
-    //         Alert.alert("Permissão necessária", "Permita o acesso à câmera para tirar fotos.");
-    //         return;
-    //     }
-
-    //     const resultado = await ImagePicker.launchCameraAsync({
-    //         allowsEditing: true,
-    //         quality: 0.7, 
-    //     });
-
-    //     if (!resultado.canceled && resultado.assets[0]) {
-
-    //         const foto = resultado.assets[0];
-
-    //         setImagem({
-    //             uri: foto.uri,
-    //             name: foto.fileName || `foto_${Date.now()}.jpg`,
-    //             mimeType: foto.mimeType || "image/jpeg",
-    //         });
-    //     }
-    // }
-
-    // async function escolherDaGaleria() {
-    //     const { granted } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-
-    //     if (!granted) {
-    //         Alert.alert("Permissão necessária", "Permita o acesso à galeria.");
-    //         return;
-    //     }
-
-    //     const resultado = await ImagePicker.launchImageLibraryAsync({
-    //         mediaTypes: ImagePicker.MediaTypeOptions.Images,
-    //         allowsEditing: true,
-    //         quality: 0.7,
-    //     });
-
-    //     if (!resultado.canceled && resultado.assets[0]) {
-    //         const foto = resultado.assets[0];
-    //         setImagem({
-    //             uri: foto.uri,
-    //             name: foto.fileName || `foto_${Date.now()}.jpg`,
-    //             mimeType: foto.mimeType || "image/jpeg",
-    //         });
-    //     }
-    // }
-
-    // function selecionarOpcaoImagem() {
-    //     Alert.alert(
-    //         "Selecionar Foto",
-    //         "De onde você quer obter a foto?",
-    //         [
-    //             { text: "Câmera", onPress: tirarFoto },
-    //             { text: "Galeria", onPress: escolherDaGaleria },
-    //             { text: "Cancelar", style: "cancel" },
-    //         ]
-    //     );
-    // }
+    const {
+        imagem,
+        recebedorNome,
+        setRecebedorNome,
+        enviando,
+        selecionarOpcaoImagem,
+        confirmarEntrega,
+    } = useComprovante(params.paradaId);
 
     return (
-        <SafeAreaView style={styles.safeArea} >
+        <SafeAreaView style={styles.safeArea}>
             <View style={styles.container}>
                 <View style={styles.topo}>
-                    <TouchableOpacity style={styles.botaoVoltar}>
-                        <Image source={require('../../../assets/imgs/iconeSetaVerde.png')}></Image>
+                    <TouchableOpacity
+                        style={styles.botaoVoltar}
+                        onPress={() => navigation.goBack()}
+                    >
+                        <Image source={require('../../../assets/imgs/iconeSetaVerde.png')} />
                     </TouchableOpacity>
                     <Text style={styles.tituloTopo}>Comprovante</Text>
                 </View>
 
                 <View style={styles.corpo}>
-                    <Text style={styles.textoCorpo}>Fotografe a entrega no local, e adicione na área abaixo.</Text>
-                    <View style={styles.areaCamera}>
-                        <Image
-                            source={require('../../../assets/imgs/iconeCamera.png')}
-                            style={styles.iconeCamera}
-                        />
-                    </View>
+                    <Text style={styles.textoCorpo}>
+                        Fotografe a entrega no local, e adicione na área abaixo.
+                    </Text>
+
+                    <TouchableOpacity
+                        style={styles.areaCamera}
+                        activeOpacity={0.8}
+                        onPress={selecionarOpcaoImagem}
+                    >
+                        {imagem ? (
+                            <Image
+                                source={{ uri: imagem.uri }}
+                                style={{ width: '100%', height: '100%', borderRadius: 12 }}
+                                resizeMode="cover"
+                            />
+                        ) : (
+                            <Image
+                                source={require('../../../assets/imgs/iconeCamera.png')}
+                                style={styles.iconeCamera}
+                            />
+                        )}
+                    </TouchableOpacity>
+
                     <Text style={styles.textoCorpo}>Quem recebeu a entrega:</Text>
                     <View style={styles.areaInput}>
-                        <TextInput 
+                        <TextInput
                             style={styles.input}
                             placeholder="Digite quem recebeu..."
+                            value={recebedorNome}
+                            onChangeText={setRecebedorNome}
                         />
                     </View>
                 </View>
 
                 <TouchableOpacity
                     style={styles.botaoConfirmar}
-                    onPress={() => {
-                        navigation.navigate("Entregue")
+                    disabled={enviando}
+                    onPress={async () => {
+                        const sucesso = await confirmarEntrega();
+                        if (sucesso) {
+                            navigation.navigate('Entregue');
+                        }
                     }}
                 >
                     <Text style={styles.textoAcao}>
-                        Confirmar
+                        {enviando ? 'Confirmando...' : 'Confirmar'}
                     </Text>
                 </TouchableOpacity>
             </View>
-
         </SafeAreaView>
-    )
+    );
 }
