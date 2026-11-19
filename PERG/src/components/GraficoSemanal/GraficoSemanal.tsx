@@ -17,7 +17,8 @@ export default function GraficoSemanal({ dados, metaDiaria }: GraficoSemanalProp
   return (
     <View style={styles.card}>
       {dados.map((item, index) => {
-        const alturaProporcional = `${(item.entregas / metaDiaria) * 100}%`;
+        const percentual = Math.min((item.entregas / metaDiaria) * 100, 100);
+        const alturaProporcional = `${percentual}%`;
 
         return (
           <View key={index} style={styles.coluna}>
