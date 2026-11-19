@@ -73,7 +73,7 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'flex-start',
         padding: 20,
-        marginBottom: 30
+        marginBottom: 20
     },
 
     imagemEmpresa: {
@@ -109,8 +109,12 @@ export const styles = StyleSheet.create({
         ...Sombra,
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-around',
+        justifyContent: 'space-between',
         marginBottom: 15
+    },
+
+    iconeCard: {    
+        marginLeft: 23
     },
 
     tituloCard: {
