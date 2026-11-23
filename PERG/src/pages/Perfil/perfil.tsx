@@ -153,7 +153,8 @@ export default function Perfil() {
                     </View>
                 </View>
 
-                <View style={styles.sair}>
+                <View style={styles.sair}> 
+                    {/* adicionar logout quando o consumo do login for concluido */}
                     <TouchableOpacity
                         style={styles.botaoSair}
                         onPress={() =>
