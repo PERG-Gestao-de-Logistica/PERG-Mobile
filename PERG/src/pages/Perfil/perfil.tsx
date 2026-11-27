@@ -3,10 +3,16 @@ import { styles } from "./perfil.styles";
 import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import Footer from "../../components/Footer/Footer";
 import { useNavigation } from "@react-navigation/native";
+import { usePerfil } from "../../hooks/usePerfil";
+import { iniciais } from "../../utils/iniciais";
+import { useAvaliacoes } from "../../hooks/useAvaliacoes";
 
 export default function Perfil() {
 
     const navigation = useNavigation<any>();
+    const { perfil } = usePerfil();
+    const veiculo = perfil ? `${perfil.veiculoTipo} - ${perfil.veiculoPlaca}` : '';
+    const { avaliacao } = useAvaliacoes();
 
     return (
         <SafeAreaView style={styles.safeArea} >
@@ -17,17 +23,17 @@ export default function Perfil() {
 
                 <View style={styles.cabecalho}>
                     <View style={styles.avatarPerfil}>
-                        <Text style={styles.textoPerfil}>RS</Text>
+                        <Text style={styles.textoPerfil}>{iniciais(perfil?.nome ?? '')}</Text>
                     </View>
 
-                    <Text style={styles.nome}>Rubens Silva</Text>
-                    <Text style={styles.veiculo}>Honda CG 160 - FJK-2A19</Text>
+                    <Text style={styles.nome}>{perfil?.nome}</Text>
+                    <Text style={styles.veiculo}>{veiculo}</Text>
 
                 </View>
 
                 <View style={styles.informacoes}>
                     <View style={styles.info}>
-                        <Text style={styles.principal}>4,9</Text>
+                        <Text style={styles.principal}>{avaliacao ? avaliacao.notaMedia.toFixed(1).replace('.', ',') : ''}</Text>
                         <Text style={styles.secundaria}>nota</Text>
                     </View>
 

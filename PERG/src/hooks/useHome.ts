@@ -3,13 +3,13 @@ import { useState, useEffect, useCallback } from 'react';
 import { Alert } from 'react-native';
 import { homeService } from '../services/homeService';
 import { LerJornadaDto, LerRotaAppDto } from '../@types/execucao';
+import { useFocusEffect } from '@react-navigation/native';
 
-export function useHome() {
+    export function useHome() {
     const [jornada, setJornada] = useState<LerJornadaDto | null>(null);
     const [rotas, setRotas] = useState<LerRotaAppDto[]>([]);
     const [carregando, setCarregando] = useState(true);
     const [iniciandoRotaId, setIniciandoRotaId] = useState<string | null>(null);
-
     const expedienteAtivo = Boolean(jornada && !jornada.encerradaEm);
 
     const carregarHome = useCallback(async () => {
@@ -27,15 +27,17 @@ export function useHome() {
                 setRotas([]);
             }
         } catch (error: any) {
-            Alert.alert('Erro', error.message || 'Falha ao buscar dados da Home.');
+            Alert.alert('Erro', error.response?.data?.mensagem || error.message || 'Falha ao buscar dados da Home.');
         } finally {
             setCarregando(false);
         }
     }, []);
 
-    useEffect(() => {
-        carregarHome();
-    }, [carregarHome]);
+    useFocusEffect(
+        useCallback(() => {
+            carregarHome();  
+        }, [carregarHome])
+    );
 
     async function alternarJornada(): Promise<boolean> {
         try {
