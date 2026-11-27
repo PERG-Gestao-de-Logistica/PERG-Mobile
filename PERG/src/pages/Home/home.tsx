@@ -5,6 +5,7 @@ import { styles } from "./home.styles";
 import Footer from "../../components/Footer/Footer";
 import CardHome from "../../components/CardHome/CardHome";
 import { useHome } from "../../hooks/useHome";
+import { usePerfil } from "../../hooks/usePerfil";
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
     UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -13,6 +14,8 @@ if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental
 export default function Home() {
 
     // const { usuario, carregando } = useAuth();
+
+    const { perfil, obterIniciais } = usePerfil();
 
     const {
         rotas,
@@ -59,10 +62,10 @@ export default function Home() {
                 <View style={styles.cabecalho}>
                     <View style={styles.textoCabecalho}>
                         <Text style={styles.data}>Sexta, 8 out</Text>
-                        <Text style={styles.nome}>Olá, Nome</Text>
+                        <Text style={styles.nome}>Olá, {perfil?.nome || "Entregador"}</Text>
                     </View>
                     <View style={styles.avatarPerfil}>
-                        <Text style={styles.textoPerfil}>No</Text>
+                        <Text style={styles.textoPerfil}>{obterIniciais(perfil?.nome)}</Text>
                     </View>
                 </View>
 
