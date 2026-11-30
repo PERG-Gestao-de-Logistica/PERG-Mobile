@@ -84,7 +84,7 @@ export const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: 5,
-        marginBottom: 50,
+        marginBottom: 35,
     },
 
     tituloRota: {
@@ -114,18 +114,18 @@ export const styles = StyleSheet.create({
     },
 
     endereco: {
-        marginBottom: 40,
+        marginBottom: 35,
         gap: 6,
     },
 
     rotulo: {
-        fontSize: 20,
+        fontSize: 17,
         fontWeight: 'bold',
         color: Colors.preto,
     },
 
     enderecoTexto: {
-        fontSize: 25,
+        fontSize: 22,
         color: Colors.preto,
     },
 
@@ -134,7 +134,7 @@ export const styles = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'center',
         marginTop: 2,
-        marginBottom: 40,
+        marginBottom: 35,
         paddingHorizontal: 5,
     },
 
@@ -144,7 +144,7 @@ export const styles = StyleSheet.create({
     },
 
     infoValor: {
-        fontSize: 30,
+        fontSize: 25,
         fontWeight: 'bold',
         color: Colors.preto,
     },

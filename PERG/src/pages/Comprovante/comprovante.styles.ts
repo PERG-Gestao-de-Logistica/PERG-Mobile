@@ -59,16 +59,17 @@ export const styles = StyleSheet.create({
         backgroundColor: '#C7E2E3',
         color: Colors.cinza,
         borderRadius: 20,
-        width: '95%',
+        width: '100%',
         height: 50,
         alignSelf: 'center',
         fontSize: 19,
-        padding: 15
+        padding: 15,
+        ...Texto
     },
 
     botaoConfirmar: {
         ...BotaoVerde,
-        width: '95%',
+        width: '100%',
         height: 60, 
         alignSelf: 'center',
         marginTop: 330

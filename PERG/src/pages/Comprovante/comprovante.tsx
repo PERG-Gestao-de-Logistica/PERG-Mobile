@@ -12,12 +12,13 @@ export default function Comprovante() {
 
     const {
         imagem,
-        recebedorNome,
-        setRecebedorNome,
+        pin,
+        setPin,
         enviando,
+        podeConfirmar,
         selecionarOpcaoImagem,
         confirmarEntrega,
-    } = useComprovante(params.paradaId);
+    } = useComprovante(paradaId);
 
     return (
         <SafeAreaView style={styles.safeArea}>
@@ -56,13 +57,15 @@ export default function Comprovante() {
                         )}
                     </TouchableOpacity>
 
-                    <Text style={styles.textoCorpo}>Quem recebeu a entrega:</Text>
+                    <Text style={styles.textoCorpo}>Código PIN do cliente:</Text>
                     <View style={styles.areaInput}>
                         <TextInput
                             style={styles.input}
-                            placeholder="Digite quem recebeu..."
-                            value={recebedorNome}
-                            onChangeText={setRecebedorNome}
+                            placeholder="Digite o PIN informado pelo cliente"
+                            value={pin}
+                            onChangeText={setPin}
+                            keyboardType="number-pad"
+                            maxLength={6}
                         />
                     </View>
                 </View>

@@ -18,8 +18,22 @@ export const homeService = {
     },
 
     encerrarJornada: async () => {
-        const { data } = await api.post<RespostaJornadaDto>('/app/jornada/encerrar');
-        return data;
+        try {
+            const { data } = await api.post<RespostaJornadaDto>('/app/jornada/encerrar', {});
+            return data;
+        } catch (error: any) {
+            const dados = error?.response?.data;
+            const mensagem =
+                (typeof dados === 'string' && dados.trim()) ||
+                dados?.mensagem ||
+                dados?.message ||
+                dados?.detail ||
+                dados?.title ||
+                (dados?.errors && Object.values(dados.errors).flat().join('\n')) ||
+                'Não foi possível encerrar o expediente. Verifique se há rotas ou entregas em aberto.';
+
+            throw new Error(mensagem);
+        }
     },
 
     listarMinhasRotas: async () => {

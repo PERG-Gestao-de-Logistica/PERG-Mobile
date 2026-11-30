@@ -1,8 +1,48 @@
-// src/hooks/useHome.ts
 import { useState, useEffect, useCallback } from 'react';
 import { Alert } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import { homeService } from '../services/homeService';
 import { LerJornadaDto, LerRotaAppDto } from '../@types/execucao';
+
+function filtrarRotasAtivas(lista: LerRotaAppDto[] | null | undefined): LerRotaAppDto[] {
+    if (!Array.isArray(lista)) return [];
+
+    return lista.filter((r: any) => {
+        const status = r?.status?.toString().toLowerCase() ?? '';
+
+        if (
+            status === 'proposta' ||
+            status === 'ofertada' ||
+            status === 'pendenteaceite' ||
+            status === 'pendente_aceite'
+        ) {
+            return false;
+        }
+
+        const rotaFinalizada =
+            status === 'concluida' ||
+            status === 'concluído' ||
+            status === 'finalizada' ||
+            status === 'entregue' ||
+            status === 'cancelada';
+
+        if (rotaFinalizada) return false;
+
+        if (Array.isArray(r?.paradas) && r.paradas.length > 0) {
+            const todasParadasFinalizadas = r.paradas.every((p: any) => {
+                const stParada = p?.status?.toString().toLowerCase() ?? '';
+                return (
+                    stParada === 'entregue' ||
+                    stParada === 'concluida' ||
+                    stParada === 'finalizada'
+                );
+            });
+            if (todasParadasFinalizadas) return false;
+        }
+
+        return true;
+    });
+}
 
 export function useHome() {
     const [jornada, setJornada] = useState<LerJornadaDto | null>(null);
@@ -10,26 +50,38 @@ export function useHome() {
     const [carregando, setCarregando] = useState(true);
     const [iniciandoRotaId, setIniciandoRotaId] = useState<string | null>(null);
 
-    const expedienteAtivo = Boolean(jornada && !jornada.encerradaEm);
+    const expedienteAtivo = Boolean(
+        jornada && !(jornada as any).encerradaEm && !(jornada as any).dataFim
+    );
 
-    const carregarHome = useCallback(async () => {
+    const carregarHome = useCallback(async (silencioso = false) => {
         try {
-            setCarregando(true);
+            if (!silencioso) setCarregando(true);
             const dadosJornada = await homeService.obterJornada();
             setJornada(dadosJornada);
 
-            const ativo = Boolean(dadosJornada && !dadosJornada.encerradaEm);
+            const ativo = Boolean(
+                dadosJornada &&
+                    !(dadosJornada as any).encerradaEm &&
+                    !(dadosJornada as any).dataFim
+            );
 
             if (ativo) {
                 const dadosRotas = await homeService.listarMinhasRotas();
-                setRotas(dadosRotas || []);
+                setRotas(filtrarRotasAtivas(dadosRotas));
             } else {
                 setRotas([]);
             }
         } catch (error: any) {
-            Alert.alert('Erro', error.message || 'Falha ao buscar dados da Home.');
+            if (!silencioso) {
+                const msg =
+                    error?.response?.data?.mensagem ||
+                    error?.message ||
+                    'Falha ao buscar dados da Home.';
+                Alert.alert('Erro', msg);
+            }
         } finally {
-            setCarregando(false);
+            if (!silencioso) setCarregando(false);
         }
     }, []);
 
@@ -37,26 +89,44 @@ export function useHome() {
         carregarHome();
     }, [carregarHome]);
 
+    useFocusEffect(
+        useCallback(() => {
+            carregarHome(true);
+        }, [carregarHome])
+    );
+
     async function alternarJornada(): Promise<boolean> {
         try {
             if (!expedienteAtivo) {
                 const res = await homeService.iniciarJornada();
-                setJornada(res.jornada);
+                const jornadaAtualizada = res?.jornada ?? res;
+                setJornada(jornadaAtualizada);
 
                 setCarregando(true);
                 const novasRotas = await homeService.listarMinhasRotas();
-                setRotas(novasRotas || []);
+                setRotas(filtrarRotasAtivas(novasRotas));
 
                 return true;
             } else {
                 const res = await homeService.encerrarJornada();
-                setJornada(res.jornada);
+                const jornadaAtualizada = res?.jornada ?? res;
+
+                if (jornadaAtualizada && typeof jornadaAtualizada === 'object') {
+                    setJornada(jornadaAtualizada);
+                } else {
+                    setJornada(null);
+                }
                 setRotas([]);
 
                 return false;
             }
         } catch (error: any) {
-            Alert.alert('Atenção', error.message);
+            const msg =
+                error?.response?.data?.mensagem ||
+                error?.response?.data?.message ||
+                error?.message ||
+                'Não foi possível alterar o expediente.';
+            Alert.alert('Atenção', msg);
             return expedienteAtivo;
         } finally {
             setCarregando(false);
@@ -67,9 +137,15 @@ export function useHome() {
         try {
             setIniciandoRotaId(id);
             const res = await homeService.iniciarRota(id);
-            return res.rota;
+            const rotaAtualizada = res?.rota ?? res;
+            await carregarHome(true);
+            return rotaAtualizada;
         } catch (error: any) {
-            Alert.alert('Atenção', error.message);
+            const msg =
+                error?.response?.data?.mensagem ||
+                error?.message ||
+                'Não foi possível iniciar a rota.';
+            Alert.alert('Atenção', msg);
             return null;
         } finally {
             setIniciandoRotaId(null);

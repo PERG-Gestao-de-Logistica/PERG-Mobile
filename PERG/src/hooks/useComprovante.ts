@@ -7,7 +7,7 @@ import { rotaService } from '../services/rotaService';
 
 export function useComprovante(paradaId?: string) {
     const [imagem, setImagem] = useState<ImagemUpload | null>(null);
-    const [recebedorNome, setRecebedorNome] = useState('');
+    const [pin, setPin] = useState('');
     const [enviando, setEnviando] = useState(false);
 
     async function tirarFoto() {
@@ -69,8 +69,16 @@ export function useComprovante(paradaId?: string) {
             return false;
         }
 
-        if (!recebedorNome.trim()) {
-            Alert.alert('Atenção', 'Informe o nome de quem recebeu a entrega.');
+        if (!imagem) {
+            Alert.alert(
+                'Foto obrigatória',
+                'Tire ou selecione uma foto do comprovante antes de finalizar a entrega.'
+            );
+            return false;
+        }
+
+        if (!pin.trim()) {
+            Alert.alert('Atenção', 'Informe o código PIN fornecido pelo cliente.');
             return false;
         }
 
@@ -89,9 +97,9 @@ export function useComprovante(paradaId?: string) {
             }
 
             await rotaService.concluirEntrega(paradaId, {
-                tipoComprovante: 1, 
-                comprovanteChave: imagem ? imagem.name : null,
-                recebedorNome: recebedorNome.trim(),
+                tipoComprovante: 1,
+                comprovanteChave: pin.trim(),
+                recebedorNome: `PIN ${pin.trim()}`,
                 latitude,
                 longitude,
             });
@@ -109,11 +117,14 @@ export function useComprovante(paradaId?: string) {
         }
     }
 
+    const podeConfirmar = Boolean(imagem && pin.trim().length > 0 && !enviando);
+
     return {
         imagem,
-        recebedorNome,
-        setRecebedorNome,
+        pin,
+        setPin,
         enviando,
+        podeConfirmar,
         selecionarOpcaoImagem,
         confirmarEntrega,
     };
