@@ -5,14 +5,21 @@ import Footer from "../../components/Footer/Footer";
 import { useNavigation } from "@react-navigation/native";
 import { usePerfil } from "../../hooks/usePerfil";
 import { iniciais } from "../../utils/iniciais";
-import { useAvaliacoes } from "../../hooks/useAvaliacoes";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function Perfil() {
 
     const navigation = useNavigation<any>();
     const { perfil } = usePerfil();
-    const veiculo = perfil ? `${perfil.veiculoTipo} - ${perfil.veiculoPlaca}` : '';
-    const { avaliacao } = useAvaliacoes();
+    const veiculo = perfil ? `${perfil.veiculo.modelo} - ${perfil.veiculo.placa}` : '';
+    const cnh = perfil?.documentos.find((d) => d.tipo === 'Cnh');
+
+
+    async function sair() {
+        const chaveToken = process.env.EXPO_PUBLIC_TOKEN_KEY || "ChaveToken";
+        await AsyncStorage.removeItem(chaveToken);
+        navigation.reset({ index: 0, routes: [{ name: "Login" }] });
+    }
 
     return (
         <SafeAreaView style={styles.safeArea} >
@@ -33,17 +40,17 @@ export default function Perfil() {
 
                 <View style={styles.informacoes}>
                     <View style={styles.info}>
-                        <Text style={styles.principal}>{avaliacao ? avaliacao.notaMedia.toFixed(1).replace('.', ',') : ''}</Text>
+                        <Text style={styles.principal}>{perfil ? perfil.notaMedia.toFixed(1).replace('.', ',') : ''}</Text>
                         <Text style={styles.secundaria}>nota</Text>
                     </View>
 
                     <View style={styles.info}>
-                        <Text style={styles.principal}>99%</Text>
+                        <Text style={styles.principal}>{perfil ? Math.round(perfil.taxaSucesso * 100) + '%' : ''}</Text>
                         <Text style={styles.secundaria}>sucesso</Text>
                     </View>
 
                     <View style={styles.info}>
-                        <Text style={styles.principal}>1.204</Text>
+                        <Text style={styles.principal}>{perfil?.totalEntregas}</Text>
                         <Text style={styles.secundaria}>entregas</Text>
                     </View>
                 </View>
@@ -65,10 +72,10 @@ export default function Perfil() {
                         <Image style={styles.iconeCard} source={require('../../../assets/imgs/iconeCnh.png')}></Image>
                         <View style={styles.conteudoCard}>
                             <Text style={styles.tituloCard}>CNH</Text>
-                            <Text style={styles.textoCard}>Categoria A - vence em 2029</Text>
+                            <Text style={styles.textoCard}><Text style={styles.textoCard}>{cnh ? 'Categoria ' + cnh.categoria + ' - vence em ' + cnh.validade?.slice(0, 4) : ''}</Text></Text>
                         </View>
                         <View style={styles.validacaoCard}>
-                            <Text style={styles.textoValidacao}>Validada</Text>
+                            <Text style={styles.textoValidacao}>{cnh?.status === 'Aprovado' ? 'Validada' : cnh?.status}</Text>
                         </View>
                     </View>
 
@@ -80,7 +87,7 @@ export default function Perfil() {
                             <Text style={styles.textoCard}>Honda CG 160  - baú 44 L</Text>
                         </View>
                         <View style={styles.validacaoCard}>
-                            <Text style={styles.textoValidacao}>Validado</Text>
+                            <Text style={styles.textoValidacao}>{perfil?.veiculo.verificado ? 'Validado' : ''}</Text>
                         </View>
                     </View>
 
@@ -98,12 +105,12 @@ export default function Perfil() {
 
                 </View>
 
+
+
                 <View style={styles.sair}>
                     <TouchableOpacity
                         style={styles.botaoSair}
-                        onPress={() => {
-                            navigation.navigate("Login")
-                        }}>
+                        onPress={sair}>
                         <Image style={styles.iconeSair} source={require('../../../assets/imgs/iconeX.png')}></Image>
                         <Text style={styles.textoSair}>Sair</Text>
                     </TouchableOpacity>

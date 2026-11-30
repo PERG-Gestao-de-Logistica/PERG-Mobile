@@ -6,6 +6,8 @@ import Etapas from "../../Componentes/etapas";
 import Codigo from "../../Componentes/codigo";
 import Rolagem from "../../Componentes/rolagem";
 import { useNavigation } from "@react-navigation/native";
+import { Alert } from "react-native";
+import { api } from "../../services/api";
 
 export default function Cadastro() {
 
@@ -16,6 +18,54 @@ export default function Cadastro() {
     const [veiculo, setVeiculo] = useState("");
 
     const VEICULOS = ["Moto", "Carro", "Utilitário", "Van", "Caminhão"];
+
+
+
+
+    const [dados, setDados] = useState({
+        nome: "", cpf: "", telefone: "", email: "", senha: "",
+        cep: "", logradouro: "", numero: "", complemento: "", bairro: "", cidade: "", uf: "",
+        chavePix: "", aceitouTermos: false,
+        placa: "", modelo: "",
+    });
+
+    const [confirmarSenha, setConfirmarSenha] = useState("");
+    const senhaValida =
+        dados.senha.length >= 8 &&
+        dados.senha.length <= 16 &&
+        /[A-Z]/.test(dados.senha) &&
+        /[^A-Za-z0-9]/.test(dados.senha);
+    const senhasIguais = dados.senha === confirmarSenha;
+
+    async function enviarCadastro() {
+        try {
+            const resposta = await api.post("/app/entregadores/cadastro", {
+                nome: dados.nome.trim(),
+                cpf: dados.cpf.replace(/\D/g, ""),
+                telefone: dados.telefone.replace(/\D/g, ""),
+                email: dados.email.trim(),
+                senha: dados.senha,
+                cep: dados.cep.replace(/\D/g, ""),
+                logradouro: dados.logradouro,
+                numero: dados.numero,
+                complemento: dados.complemento,
+                bairro: dados.bairro,
+                cidade: dados.cidade,
+                uf: dados.uf,
+                chavePix: dados.chavePix,
+                aceitouTermos: dados.aceitouTermos,
+                veiculo: { tipo: veiculo, placa: dados.placa, modelo: dados.modelo },
+            });
+
+        } catch (erro: any) {
+            console.log("CADASTRO FALHOU:", erro.response?.status, JSON.stringify(erro.response?.data));
+            Alert.alert("Erro", erro.response?.data?.mensagem ?? "Não foi possível concluir o cadastro.");
+        }
+    }
+
+    function atualizar(campo: string, valor: string | boolean) {
+        setDados({ ...dados, [campo]: valor });
+    }
 
     function voltar() {
         if (etapa > 1) {
@@ -44,14 +94,16 @@ export default function Cadastro() {
                     {etapa === 1 && (
                         <View>
                             <Text style={styles.titulo}>Qual o seu nome?</Text>
-                            <TextInput style={baseImput} placeholder="Digite seu nome..." />
+                            <TextInput style={baseImput} placeholder="Digite seu nome..." value={dados.nome}
+                                onChangeText={(t) => atualizar("nome", t)} />
                         </View>
                     )}
 
                     {etapa === 2 && (
                         <View>
                             <Text style={styles.titulo}>Qual o seu CPF?</Text>
-                            <TextInput style={baseImput} placeholder="Digite seu CPF..." />
+                            <TextInput style={baseImput} placeholder="Digite seu CPF..." value={dados.cpf}
+                                onChangeText={(t) => atualizar("cpf", t)} />
                         </View>
                     )}
 
@@ -59,7 +111,8 @@ export default function Cadastro() {
                         <View>
                             <Text style={styles.titulo}>Qual o seu Celular?</Text>
                             <Text style={styles.instrucao}>Enviaremos um SMS para confirmar o número.</Text>
-                            <TextInput style={baseImput} placeholder="Digite seu celular..." />
+                            <TextInput style={baseImput} placeholder="Digite seu celular..." value={dados.telefone}
+                                onChangeText={(t) => atualizar("telefone", t)} />
                             <Image source={require("../../../assets/imgs/imgCelular.png")} />
                         </View>
                     )}
@@ -75,7 +128,8 @@ export default function Cadastro() {
                         <View>
                             <Text style={styles.titulo}>Qual o seu email?</Text>
                             <Text style={styles.instrucao}>Enviaremos um código para o seu email.</Text>
-                            <TextInput style={baseImput} placeholder="Digite seu celular..." />
+                            <TextInput style={baseImput} placeholder="Digite seu email..." value={dados.email}
+                                onChangeText={(t) => atualizar("email", t)} />
                             <Image source={require("../../../assets/imgs/imgEmail.png")} />
                         </View>
                     )}
@@ -93,38 +147,45 @@ export default function Cadastro() {
 
                             <View style={styles.endereco}>
                                 <Text style={styles.informacaoEndereco}>CEP:</Text>
-                                <TextInput style={styles.imputEndereco} placeholder="Seu CEP..." />
+                                <TextInput style={styles.imputEndereco} placeholder="Seu CEP..." value={dados.cep}
+                                    onChangeText={(t) => atualizar("cep", t)} />
                             </View>
 
                             <View style={styles.imputAlinhado}>
                                 <View style={styles.endereco}>
                                     <Text style={styles.informacaoEndereco}>Cidade :</Text>
-                                    <TextInput style={styles.imputEndereco} placeholder="Sua Cidade...  " />
+                                    <TextInput style={styles.imputEndereco} placeholder="Sua Cidade...  " value={dados.cidade}
+                                        onChangeText={(t) => atualizar("cidade", t)} />
                                 </View>
                                 <View style={styles.endereco}>
                                     <Text style={styles.informacaoEndereco}>Estado:</Text>
-                                    <TextInput style={styles.imputEndereco} placeholder="Seu Estado..." />
+                                    <TextInput style={styles.imputEndereco} placeholder="Seu Estado..." value={dados.uf}
+                                        onChangeText={(t) => atualizar("uf", t)} />
                                 </View>
                             </View>
 
                             <View style={styles.endereco}>
                                 <Text style={styles.informacaoEndereco}>Bairro :</Text>
-                                <TextInput style={styles.imputEndereco} placeholder="Seu Bairro..." />
+                                <TextInput style={styles.imputEndereco} placeholder="Seu Bairro..." value={dados.bairro}
+                                    onChangeText={(t) => atualizar("bairro", t)} />
                             </View>
 
                             <View style={styles.endereco}>
                                 <Text style={styles.informacaoEndereco}>Rua :</Text>
-                                <TextInput style={styles.imputEndereco} placeholder="Sua Rua..." />
+                                <TextInput style={styles.imputEndereco} placeholder="Sua Rua..." value={dados.logradouro}
+                                    onChangeText={(t) => atualizar("logradouro", t)} />
                             </View>
 
                             <View style={styles.imputAlinhado}>
                                 <View style={styles.endereco}>
                                     <Text style={styles.informacaoEndereco}>Número:</Text>
-                                    <TextInput style={styles.imputEndereco} placeholder="Número...    " />
+                                    <TextInput style={styles.imputEndereco} placeholder="Número...    " value={dados.numero}
+                                        onChangeText={(t) => atualizar("numero", t)} />
                                 </View>
                                 <View style={styles.endereco}>
                                     <Text style={styles.informacaoEndereco}>Complemento:</Text>
-                                    <TextInput style={styles.imputEndereco} placeholder="Complemento..." />
+                                    <TextInput style={styles.imputEndereco} placeholder="Complemento..." value={dados.complemento}
+                                        onChangeText={(t) => atualizar("complemento", t)} />
                                 </View>
                             </View>
 
@@ -189,8 +250,10 @@ export default function Cadastro() {
                         <View>
                             <Text style={styles.titulo}>Agora crie sua senha para concluir </Text>
                             <View style={styles.imputSenhas}>
-                                <TextInput style={baseImput} placeholder="Digite sua nova senha" secureTextEntry />
-                                <TextInput style={baseImput} placeholder="Confirme a senha" secureTextEntry />
+                                <TextInput style={baseImput} placeholder="Digite sua nova senha" value={dados.senha}
+                                    onChangeText={(t) => atualizar("senha", t)} secureTextEntry />
+                                <TextInput style={baseImput} placeholder="Confirme a senha" value={confirmarSenha}
+                                    onChangeText={setConfirmarSenha} secureTextEntry />
                                 <Text style={styles.instrucao2}> {"Senha com 8 a 16 caracteres\n Deve conter letra maiúscula\n Use caracteres especiais"}</Text>
                             </View>
                         </View>
