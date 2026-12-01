@@ -78,6 +78,13 @@ export const styles = StyleSheet.create({
         marginBottom: 7,
     },
 
+    informacaoEndereco1: {
+        fontFamily: Font.texto,
+        fontSize: 22,
+        marginTop: 15,
+        marginBottom: 5,
+    },
+
     informacaoEndereco: {
         fontFamily: Font.texto,
         fontSize: 22,
@@ -120,6 +127,26 @@ export const styles = StyleSheet.create({
         fontFamily: Font.texto,
         fontSize: 18,
         color: Colors.verdeEscuro,
+    },
+
+    adicionarImagem: {
+        ...baseBtn,
+        backgroundColor: Colors.superficie,
+        color: Colors.verdeEscuro,
+    },
+
+    textoBotaoImagem: {
+        fontSize: 20,
+        color: Colors.verdeEscuro,
+        fontFamily: Font.destaque
+    },
+
+    previaFoto: {
+        width: "100%",
+        height: 160,
+        borderRadius: 12,
+        marginTop: 8,
+        resizeMode: "contain",
     },
 
 })
