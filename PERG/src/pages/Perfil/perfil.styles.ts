@@ -52,7 +52,7 @@ export const styles = StyleSheet.create({
     },
 
     info: {
-        marginTop: 17,
+        marginTop: 20,
         alignItems: 'center'
     },
 
@@ -72,7 +72,7 @@ export const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'flex-start',
-        padding: 20,
+        padding: 17,
         marginBottom: 20
     },
 
@@ -109,12 +109,21 @@ export const styles = StyleSheet.create({
         ...Sombra,
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-between',
+        gap: 16,
         marginBottom: 15
     },
 
     iconeCard: {    
-        marginLeft: 23
+        width: 32,
+        height: 32,
+        marginLeft: 17,
+        resizeMode: 'contain'
+    },
+
+    conteudoCard: {
+        flex: 1,
+        alignItems: 'flex-start',
+        gap: 2
     },
 
     tituloCard: {

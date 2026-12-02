@@ -1,4 +1,3 @@
-// src/pages/Historico/historico.tsx
 import React, { useState } from "react";
 import { ActivityIndicator, Image, Modal, Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -103,6 +102,13 @@ export default function Historico() {
                                         />
                                     </TouchableOpacity>
                                 </View>
+                                
+                                <View style={styles.areaInput}>
+                                    <Text style={styles.rotulo}>Valor disponível:</Text>
+                                    <Text style={styles.valorTotal}>
+                                        {formatarMoeda(saldo)}
+                                    </Text>
+                                </View>
 
                                 <View style={styles.areaInput}>
                                     <Text style={styles.rotulo}>Informe sua chave Pix:</Text>
@@ -129,12 +135,6 @@ export default function Historico() {
                                     />
                                 </View>
 
-                                <View style={styles.areaInput}>
-                                    <Text style={styles.rotulo}>Valor disponível</Text>
-                                    <Text style={styles.valorTotal}>
-                                        {formatarMoeda(saldo)}
-                                    </Text>
-                                </View>
 
                                 <TouchableOpacity
                                     style={styles.botaoSacar}

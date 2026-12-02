@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, Text, Image, TouchableOpacity, Modal, Pressable } from "react-native";
+import { View, Text, Image, TouchableOpacity, Modal, Pressable, ScrollView } from "react-native";
 import { styles } from "./CardHome.styles";
 import { useNavigation } from '@react-navigation/native';
 import { LerRotaAppDto } from "../../@types/execucao";
@@ -104,10 +104,16 @@ export default function CardHome({ rota, iniciando = false, onIniciarRota }: Car
                         style={styles.modal}
                         onPress={(event) => event.stopPropagation()}
                     >
+                        
                         <View style={styles.cabecalho}>
                             <View style={styles.tituloRota}>
-                                <Text style={styles.codigoRota}>{rota.codigo}</Text>
-                                <Image style={styles.iconePinMapa} source={require('../../../assets/imgs/iconePinMapa.png')} />
+                                <Text style={styles.codigoRota} numberOfLines={1}>
+                                    {rota.codigo}
+                                </Text>
+                                <Image
+                                    style={styles.iconePinMapa}
+                                    source={require('../../../assets/imgs/iconePinMapa.png')}
+                                />
                             </View>
 
                             <TouchableOpacity
@@ -117,57 +123,72 @@ export default function CardHome({ rota, iniciando = false, onIniciarRota }: Car
                                 accessibilityRole="button"
                                 accessibilityLabel="Fechar modal"
                             >
-                                <Image style={styles.iconeFechar} source={require('../../../assets/imgs/iconeX.png')} />
+                                <Image
+                                    style={styles.iconeFechar}
+                                    source={require('../../../assets/imgs/iconeX.png')}
+                                />
                             </TouchableOpacity>
                         </View>
 
-                        <View style={styles.endereco}>
-                            <Text style={styles.rotulo}>Retirada</Text>
-                            <Text style={styles.enderecoTexto}>
-                                {rota.enderecoColeta || 'Endereço da loja'}
-                            </Text>
-                        </View>
-
-                        <View style={styles.endereco}>
-                            <Text style={styles.rotulo}>Destino final</Text>
-                            <Text style={styles.enderecoTexto}>
-                                {ultimaParada?.endereco ?? 'Sem paradas cadastradas'}
-                            </Text>
-                        </View>
-
-                        <View style={styles.informacoesEntrega}>
-                            <View style={styles.infoItem}>
-                                <Text style={styles.infoValor}>{distanciaFormatada}</Text>
-                                <Text style={styles.infoLegenda}>percurso</Text>
-                            </View>
-
-                            <View style={styles.infoItem}>
-                                <Text style={styles.infoValor}>{formatarDuracao(rota.duracaoPrevistaS)}</Text>
-                                <Text style={styles.infoLegenda}>estimado</Text>
-                            </View>
-
-                            <View style={styles.infoItem}>
-                                <Text style={styles.infoValor}>{horarioColeta}</Text>
-                                <Text style={styles.infoLegenda}>coleta</Text>
-                            </View>
-                        </View>
-
-                        <TouchableOpacity
-                            style={[styles.botaoIniciar, iniciando && { opacity: 0.6 }]}
-                            activeOpacity={0.8}
-                            disabled={iniciando}
-                            onPress={handleIniciarEntrega}
+                        <ScrollView
+                            style={styles.scrollConteudo}
+                            contentContainerStyle={styles.scrollConteudoContainer}
+                            showsVerticalScrollIndicator={false}
+                            bounces={false}
                         >
-                            <Text style={styles.textoBotao}>
-                                {iniciando
-                                    ? 'Iniciando...'
-                                    : jaIniciada
-                                    ? 'Continuar entrega'
-                                    : 'Iniciar entrega'}
-                            </Text>
+                            <View style={styles.endereco}>
+                                <Text style={styles.rotulo}>Retirada</Text>
+                                <Text style={styles.enderecoTexto}>
+                                    {rota.enderecoColeta || 'Endereço da loja'}
+                                </Text>
+                            </View>
 
-                            <Image style={styles.iconePlay} source={require('../../../assets/imgs/iconePlay.png')} />
-                        </TouchableOpacity>
+                            <View style={styles.endereco}>
+                                <Text style={styles.rotulo}>Destino final</Text>
+                                <Text style={styles.enderecoTexto}>
+                                    {ultimaParada?.endereco ?? 'Sem paradas cadastradas'}
+                                </Text>
+                            </View>
+
+                            <View style={styles.informacoesEntrega}>
+                                <View style={styles.infoItem}>
+                                    <Text style={styles.infoValor}>{distanciaFormatada}</Text>
+                                    <Text style={styles.infoLegenda}>percurso</Text>
+                                </View>
+
+                                <View style={styles.infoItem}>
+                                    <Text style={styles.infoValor}>{formatarDuracao(rota.duracaoPrevistaS)}</Text>
+                                    <Text style={styles.infoLegenda}>estimado</Text>
+                                </View>
+
+                                <View style={styles.infoItem}>
+                                    <Text style={styles.infoValor}>{horarioColeta}</Text>
+                                    <Text style={styles.infoLegenda}>coleta</Text>
+                                </View>
+                            </View>
+                        </ScrollView>
+
+                        <View style={styles.rodapeModal}>
+                            <TouchableOpacity
+                                style={[styles.botaoIniciar, iniciando && { opacity: 0.6 }]}
+                                activeOpacity={0.8}
+                                disabled={iniciando}
+                                onPress={handleIniciarEntrega}
+                            >
+                                <Text style={styles.textoBotao}>
+                                    {iniciando
+                                        ? 'Iniciando...'
+                                        : jaIniciada
+                                        ? 'Continuar entrega'
+                                        : 'Iniciar entrega'}
+                                </Text>
+
+                                <Image
+                                    style={styles.iconePlay}
+                                    source={require('../../../assets/imgs/iconePlay.png')}
+                                />
+                            </TouchableOpacity>
+                        </View>
                     </Pressable>
                 </Pressable>
             </Modal>

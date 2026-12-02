@@ -9,6 +9,7 @@ export default function Comprovante() {
     const navigation = useNavigation<any>();
     const route = useRoute<any>();
     const params = (route.params || {}) as ComprovanteRouteParams;
+    const paradaId = route.params?.paradaId ?? route.params?.parada?.id;
 
     const {
         imagem,

@@ -98,7 +98,8 @@ export function useComprovante(paradaId?: string) {
 
             await rotaService.concluirEntrega(paradaId, {
                 tipoComprovante: 1,
-                comprovanteChave: pin.trim(),
+                pin: pin.trim(),
+                comprovanteChave: imagem.name,
                 recebedorNome: `PIN ${pin.trim()}`,
                 latitude,
                 longitude,

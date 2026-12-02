@@ -11,14 +11,66 @@ export default function Perfil() {
     const { perfil, estatisticas, carregando, obterIniciais, handleSair } = usePerfil();
 
     function formatarValidadeCnh(dataIso?: string | null) {
-        if (!dataIso) return "Validade não informada";
+        if (!dataIso) return "Documentação verificada";
         const ano = new Date(dataIso).getFullYear();
         return isNaN(ano) ? dataIso : `vence em ${ano}`;
+    }
+
+    function formatarTipoVeiculo(tipo?: number | string | null): string {
+        if (tipo === null || tipo === undefined || tipo === "") return "";
+        const mapa: Record<string, string> = {
+            "1": "Bicicleta",
+            bike: "Bicicleta",
+            bicicleta: "Bicicleta",
+            "2": "Moto",
+            moto: "Moto",
+            motocicleta: "Moto",
+            "3": "Carro",
+            carro: "Carro",
+            "4": "Utilitário",
+            utilitario: "Utilitário",
+            van: "Van",
+        };
+        const chave = String(tipo).trim().toLowerCase();
+        return mapa[chave] || String(tipo);
+    }
+
+    function formatarTextoCnh(): string {
+        if (perfil?.cnhCategoria) {
+            return `Categoria ${perfil.cnhCategoria} - ${formatarValidadeCnh(perfil.cnhValidade)}`;
+        }
+        const tipo = formatarTipoVeiculo(perfil?.veiculoTipo).toLowerCase();
+        if (tipo === "bicicleta") return "Dispensada para bicicleta";
+        if (tipo === "moto") return "Categoria A - Habilitado";
+        if (tipo === "carro" || tipo === "utilitário" || tipo === "van") {
+            return "Categoria B - Habilitado";
+        }
+        return "Não informada";
+    }
+
+    function formatarTextoVeiculo(): string {
+        const tipoFormatado = formatarTipoVeiculo(perfil?.veiculoTipo);
+        const modeloOuTipo = perfil?.veiculoModelo || tipoFormatado;
+        const placa = perfil?.veiculoPlaca?.trim();
+
+        if (!modeloOuTipo && !placa) return "Não informado";
+
+        const partes = [modeloOuTipo, placa].filter(Boolean).join(" - ");
+        return perfil?.capacidadeVolumes
+            ? `${partes} (${perfil.capacidadeVolumes} vol.)`
+            : partes;
     }
 
     const cadastroAprovado =
         Number(perfil?.status) === 2 ||
         String(perfil?.status || "").toLowerCase().includes("aprovado");
+
+    const textoSubtituloVeiculo = [
+        perfil?.veiculoModelo || formatarTipoVeiculo(perfil?.veiculoTipo),
+        perfil?.veiculoPlaca,
+    ]
+        .filter(Boolean)
+        .join(" - ");
 
     if (carregando) {
         return (
@@ -44,9 +96,7 @@ export default function Perfil() {
 
                     <Text style={styles.nome}>{perfil?.nome || "Entregador"}</Text>
                     <Text style={styles.veiculo}>
-                        {[perfil?.veiculoModelo, perfil?.veiculoPlaca]
-                            .filter(Boolean)
-                            .join(" - ") || "Veículo não cadastrado"}
+                        {textoSubtituloVeiculo || "Veículo não cadastrado"}
                     </Text>
                 </View>
 
@@ -96,9 +146,7 @@ export default function Perfil() {
                         <View style={styles.conteudoCard}>
                             <Text style={styles.tituloCard}>CNH</Text>
                             <Text style={styles.textoCard}>
-                                {perfil?.cnhCategoria
-                                    ? `Categoria ${perfil.cnhCategoria} - ${formatarValidadeCnh(perfil.cnhValidade)}`
-                                    : "Não informada"}
+                                {formatarTextoCnh()}
                             </Text>
                         </View>
                         <View style={styles.validacaoCard}>
@@ -117,13 +165,7 @@ export default function Perfil() {
                         <View style={styles.conteudoCard}>
                             <Text style={styles.tituloCard}>Veículo</Text>
                             <Text style={styles.textoCard}>
-                                {perfil?.veiculoModelo
-                                    ? `${perfil.veiculoModelo}${
-                                          perfil.capacidadeVolumes
-                                              ? ` - ${perfil.capacidadeVolumes} vol.`
-                                              : ""
-                                      }`
-                                    : "Não informado"}
+                                {formatarTextoVeiculo()}
                             </Text>
                         </View>
                         <View style={styles.validacaoCard}>
@@ -153,8 +195,7 @@ export default function Perfil() {
                     </View>
                 </View>
 
-                <View style={styles.sair}> 
-                    {/* adicionar logout quando o consumo do login for concluido */}
+                <View style={styles.sair}>
                     <TouchableOpacity
                         style={styles.botaoSair}
                         onPress={() =>

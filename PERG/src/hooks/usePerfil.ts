@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Alert } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { EstatisticasPerfil, LerEntregadorDto } from '../@types/perfil';
 import { perfilService } from '../services/perfilService';
 import { rotaService } from '../services/rotaService';
+import { historicoService } from '../services/historicoService';
+import { historicoLocal } from '../utils/historicoLocal';
 
 export function usePerfil() {
     const [perfil, setPerfil] = useState<LerEntregadorDto | null>(null);
@@ -14,23 +17,34 @@ export function usePerfil() {
     });
     const [carregando, setCarregando] = useState(true);
 
-    const carregarPerfil = useCallback(async () => {
+    const carregarPerfil = useCallback(async (silencioso = false) => {
         try {
-            setCarregando(true);
+            if (!silencioso) setCarregando(true);
 
-            const [dadosPerfil, dadosAvaliacoes, rotas] = await Promise.all([
+            const [dadosPerfil, dadosAvaliacoes, rotas, locais, carteira] = await Promise.all([
                 perfilService.obterMeuPerfil(),
                 perfilService.obterMinhasAvaliacoes().catch(() => ({
                     notaMedia: 5.0,
                     totalAvaliacoes: 0,
                 })),
                 rotaService.listarMinhasRotas().catch(() => []),
+                historicoLocal.listar(),
+                historicoService.obterCarteira().catch(() => null),
             ]);
 
-            setPerfil(dadosPerfil);
+            setPerfil({
+                ...dadosPerfil,
+                chavePix: dadosPerfil.chavePix ?? carteira?.chavePix ?? null,
+            });
 
-            let totalEntregues = 0;
-            let totalFinalizadas = 0;
+            const paradasUnificadas = new Map<string, { entregue: boolean; finalizada: boolean }>();
+
+            for (const item of locais) {
+                paradasUnificadas.set(item.paradaId, {
+                    entregue: item.status === 'Entregue',
+                    finalizada: true,
+                });
+            }
 
             for (const rota of rotas) {
                 for (const parada of rota.paradas || []) {
@@ -40,9 +54,21 @@ export function usePerfil() {
                     const finalizada =
                         entregue || statusNum === 4 || statusStr.includes('ocorrencia');
 
-                    if (entregue) totalEntregues++;
-                    if (finalizada) totalFinalizadas++;
+                    if (finalizada) {
+                        paradasUnificadas.set(parada.id, {
+                            entregue,
+                            finalizada: true,
+                        });
+                    }
                 }
+            }
+
+            let totalEntregues = 0;
+            let totalFinalizadas = 0;
+
+            for (const item of paradasUnificadas.values()) {
+                if (item.entregue) totalEntregues++;
+                if (item.finalizada) totalFinalizadas++;
             }
 
             const taxaSucesso =
@@ -60,19 +86,27 @@ export function usePerfil() {
                 totalEntregas: totalEntregues,
             });
         } catch (error: any) {
-            const msg =
-                error.response?.data?.mensagem ||
-                error.message ||
-                'Não foi possível carregar os dados do perfil.';
-            Alert.alert('Atenção', msg);
+            if (!silencioso) {
+                const msg =
+                    error.response?.data?.mensagem ||
+                    error.message ||
+                    'Não foi possível carregar os dados do perfil.';
+                Alert.alert('Atenção', msg);
+            }
         } finally {
-            setCarregando(false);
+            if (!silencioso) setCarregando(false);
         }
     }, []);
 
     useEffect(() => {
         carregarPerfil();
     }, [carregarPerfil]);
+
+    useFocusEffect(
+        useCallback(() => {
+            carregarPerfil(true);
+        }, [carregarPerfil])
+    );
 
     function obterIniciais(nome?: string): string {
         if (!nome) return '--';

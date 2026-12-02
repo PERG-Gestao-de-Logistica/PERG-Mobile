@@ -8,6 +8,7 @@ import CardHome from "../../components/CardHome/CardHome";
 import { useHome } from "../../hooks/useHome";
 import { usePerfil } from "../../hooks/usePerfil";
 import { LerOfertaDto, ofertaService } from "../../services/ofertaService";
+import { Sombra } from "../../constants/theme";
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
     UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -211,52 +212,24 @@ export default function Home() {
                     </Pressable>
                 </View>
 
-                {/* Um card individual para cada nova oferta recebida */}
                 {expedienteIniciado &&
                     ofertas.map((oferta) => {
                         const processandoEsta = processandoOfertaId === oferta.id;
                         return (
-                            <View
-                                key={oferta.id}
-                                style={{
-                                    backgroundColor: '#FFFFFF',
-                                    borderRadius: 16,
-                                    padding: 16,
-                                    marginTop: 14,
-                                    borderWidth: 1.5,
-                                    borderColor: '#03BFB5',
-                                    elevation: 4,
-                                    shadowColor: '#000',
-                                    shadowOpacity: 0.08,
-                                    shadowRadius: 6,
-                                }}
-                            >
-                                <View
-                                    style={{
-                                        flexDirection: 'row',
-                                        justifyContent: 'space-between',
-                                        alignItems: 'center',
-                                        marginBottom: 6,
-                                    }}
-                                >
-                                    <Text style={{ fontSize: 16, fontWeight: '700', color: '#111827' }}>
+                            <View key={oferta.id} style={[styles.cardOferta, Sombra]}>
+                                <View style={styles.cabecalhoOferta}>
+                                    <Text style={styles.tituloOferta}>
                                         {oferta.nomeLoja || 'Nova entrega disponível!'}
                                     </Text>
-                                    <View
-                                        style={{
-                                            backgroundColor: '#E6F8F7',
-                                            paddingHorizontal: 10,
-                                            paddingVertical: 4,
-                                            borderRadius: 12,
-                                        }}
-                                    >
-                                        <Text style={{ color: '#028079', fontWeight: '700', fontSize: 13 }}>
+
+                                    <View style={styles.badgeValorOferta}>
+                                        <Text style={styles.textoValorOferta}>
                                             R$ {Number(oferta.valorEntregador ?? 0).toFixed(2).replace('.', ',')}
                                         </Text>
                                     </View>
                                 </View>
 
-                                <Text style={{ fontSize: 14, color: '#4B5563', marginBottom: 14 }}>
+                                <Text style={styles.detalhesOferta}>
                                     {oferta.codigoRota ? `Rota ${oferta.codigoRota}` : 'Rota de entrega'}
                                     {oferta.quantidadeEntregas
                                         ? ` • ${oferta.quantidadeEntregas} ${oferta.quantidadeEntregas === 1 ? 'entrega' : 'entregas'}`
@@ -269,36 +242,24 @@ export default function Home() {
                                         : ''}
                                 </Text>
 
-                                <View style={{ flexDirection: 'row', gap: 10 }}>
+                                <View style={styles.acoesOferta}>
                                     <TouchableOpacity
                                         onPress={() => handleRecusarOferta(oferta)}
                                         disabled={Boolean(processandoOfertaId)}
-                                        style={{
-                                            flex: 1,
-                                            paddingVertical: 12,
-                                            borderRadius: 10,
-                                            borderWidth: 1,
-                                            borderColor: '#D1D5DB',
-                                            alignItems: 'center',
-                                        }}
+                                        style={[styles.botaoRecusarOferta, Sombra]}
                                     >
-                                        <Text style={{ color: '#4B5563', fontWeight: '600' }}>
-                                            Recusar
-                                        </Text>
+                                        <Text style={styles.textoBotaoRecusar}>Recusar</Text>
                                     </TouchableOpacity>
 
                                     <TouchableOpacity
                                         onPress={() => handleAceitarOferta(oferta)}
                                         disabled={Boolean(processandoOfertaId)}
-                                        style={{
-                                            flex: 1.4,
-                                            paddingVertical: 12,
-                                            borderRadius: 10,
-                                            backgroundColor: possuiRotaEmAberto ? '#9CA3AF' : '#03BFB5',
-                                            alignItems: 'center',
-                                        }}
+                                        style={[
+                                            styles.botaoAceitarOferta,
+                                            possuiRotaEmAberto && styles.botaoAceitarDesabilitado,
+                                        ]}
                                     >
-                                        <Text style={{ color: '#FFFFFF', fontWeight: '700' }}>
+                                        <Text style={styles.textoBotaoAceitar}>
                                             {processandoEsta ? 'Aceitando...' : 'Aceitar entrega'}
                                         </Text>
                                     </TouchableOpacity>
