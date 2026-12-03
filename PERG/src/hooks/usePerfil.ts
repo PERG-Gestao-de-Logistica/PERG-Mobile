@@ -11,24 +11,28 @@ export type Documento = {
     motivoRejeicao: string | null;
 };
 
+export type VeiculoPerfil = {
+    tipo: string;
+    placa: string | null;
+    modelo: string | null;
+    verificado: boolean;
+};
+
 export type Perfil = {
     id: string;
     nome: string;
     telefone: string;
     email: string;
     status: string;
-    veiculo: {
-        tipo: string;
-        placa: string;
-        modelo: string;
-        verificado: boolean;
-    };
+    veiculo: VeiculoPerfil | null;
     totalEntregas: number;
     totalFalhas: number;
-    taxaSucesso: number;
-    notaMedia: number;
+    taxaSucesso: number | null;
+    notaMedia: number | null;
     totalAvaliacoes: number;
     documentos: Documento[];
+    // A API de perfil não devolve a chave hoje; o campo fica opcional para quando devolver.
+    chavePix?: string | null;
 };
 
 export function usePerfil() {
@@ -39,7 +43,13 @@ export function usePerfil() {
             async function carregar() {
                 try {
                     const { data } = await api.get<Perfil>('/app/entregadores/eu/perfil');
-                    setPerfil(data);
+                    setPerfil({
+                        ...data,
+                        veiculo: data.veiculo ?? null,
+                        taxaSucesso: data.taxaSucesso ?? null,
+                        notaMedia: data.notaMedia ?? null,
+                        documentos: data.documentos ?? [],
+                    });
                 } catch (erro: any) {
                     console.log("PERFIL FALHOU:", erro.config?.url, erro.response?.status, erro.response?.data?.mensagem);
                     setPerfil(null);

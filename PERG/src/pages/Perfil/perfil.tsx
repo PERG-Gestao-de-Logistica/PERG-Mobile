@@ -7,12 +7,29 @@ import { usePerfil } from "../../hooks/usePerfil";
 import { iniciais } from "../../utils/iniciais";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
+function formatarData(iso?: string | null) {
+    if (!iso) return '';
+    const [ano, mes, dia] = iso.slice(0, 10).split('-');
+    return dia && mes && ano ? `${dia}/${mes}/${ano}` : iso;
+}
+
+function rotuloDocumento(status?: string) {
+    if (status === 'Aprovado') return 'Validada';
+    if (status === 'Pendente') return 'Em análise';
+    if (status === 'Rejeitado') return 'Rejeitada';
+    return '—';
+}
+
 export default function Perfil() {
 
     const navigation = useNavigation<any>();
     const { perfil } = usePerfil();
-    const veiculo = perfil ? `${perfil.veiculo.modelo} - ${perfil.veiculo.placa}` : '';
-    const cnh = perfil?.documentos.find((d) => d.tipo === 'Cnh');
+    const documentos = perfil?.documentos ?? [];
+    const cnh = documentos.find((d) => d.tipo === 'Cnh');
+    const veiculo = perfil?.veiculo;
+    const descricaoVeiculo = veiculo
+        ? [veiculo.tipo, veiculo.modelo, veiculo.placa].filter(Boolean).join(' • ')
+        : '';
 
 
     async function sair() {
@@ -34,23 +51,29 @@ export default function Perfil() {
                     </View>
 
                     <Text style={styles.nome}>{perfil?.nome}</Text>
-                    <Text style={styles.veiculo}>{veiculo}</Text>
+                    <Text style={styles.veiculo}>{descricaoVeiculo || 'Veículo não cadastrado'}</Text>
 
                 </View>
 
                 <View style={styles.informacoes}>
                     <View style={styles.info}>
-                        <Text style={styles.principal}>{perfil ? perfil.notaMedia.toFixed(1).replace('.', ',') : ''}</Text>
+                        <Text style={styles.principal}>
+                            {perfil?.notaMedia != null
+                                ? perfil.notaMedia.toFixed(1).replace(".", ",")
+                                : "—"}
+                        </Text>
                         <Text style={styles.secundaria}>nota</Text>
                     </View>
 
                     <View style={styles.info}>
-                        <Text style={styles.principal}>{perfil ? Math.round(perfil.taxaSucesso * 100) + '%' : ''}</Text>
+                        <Text style={styles.principal}>
+                            {perfil?.taxaSucesso != null ? Math.round(perfil.taxaSucesso * 100) + '%' : '—'}
+                        </Text>
                         <Text style={styles.secundaria}>sucesso</Text>
                     </View>
 
                     <View style={styles.info}>
-                        <Text style={styles.principal}>{perfil?.totalEntregas}</Text>
+                        <Text style={styles.principal}>{perfil?.totalEntregas ?? '—'}</Text>
                         <Text style={styles.secundaria}>entregas</Text>
                     </View>
                 </View>
@@ -72,10 +95,17 @@ export default function Perfil() {
                         <Image style={styles.iconeCard} source={require('../../../assets/imgs/iconeCnh.png')}></Image>
                         <View style={styles.conteudoCard}>
                             <Text style={styles.tituloCard}>CNH</Text>
-                            <Text style={styles.textoCard}><Text style={styles.textoCard}>{cnh ? 'Categoria ' + cnh.categoria + ' - vence em ' + cnh.validade?.slice(0, 4) : ''}</Text></Text>
+                            <Text style={styles.textoCard}>
+                                {cnh
+                                    ? [
+                                        cnh.categoria ? `Categoria ${cnh.categoria}` : null,
+                                        cnh.validade ? `vence em ${formatarData(cnh.validade)}` : null,
+                                    ].filter(Boolean).join(' - ')
+                                    : 'Não informada'}
+                            </Text>
                         </View>
                         <View style={styles.validacaoCard}>
-                            <Text style={styles.textoValidacao}>{cnh?.status === 'Aprovado' ? 'Validada' : cnh?.status}</Text>
+                            <Text style={styles.textoValidacao}>{rotuloDocumento(cnh?.status)}</Text>
                         </View>
                     </View>
 
@@ -84,10 +114,10 @@ export default function Perfil() {
                         <Image style={styles.iconeCard} source={require('../../../assets/imgs/iconeMoto.png')}></Image>
                         <View style={styles.conteudoCard}>
                             <Text style={styles.tituloCard}>Veículo</Text>
-                            <Text style={styles.textoCard}>Honda CG 160  - baú 44 L</Text>
+                            <Text style={styles.textoCard}>{descricaoVeiculo || 'Não informado'}</Text>
                         </View>
                         <View style={styles.validacaoCard}>
-                            <Text style={styles.textoValidacao}>{perfil?.veiculo.verificado ? 'Validado' : ''}</Text>
+                            <Text style={styles.textoValidacao}>{veiculo?.verificado ? 'Validado' : 'Não verificado'}</Text>
                         </View>
                     </View>
 
@@ -96,10 +126,10 @@ export default function Perfil() {
                         <Image style={styles.iconeCard} source={require('../../../assets/imgs/iconePix.png')}></Image>
                         <View style={styles.conteudoCard}>
                             <Text style={styles.tituloCard}>Pix</Text>
-                            <Text style={styles.textoCard}>Seu pagamento pelo app</Text>
+                            <Text style={styles.textoCard} numberOfLines={1}>{perfil?.chavePix || 'Seu pagamento pelo app'}</Text>
                         </View>
                         <View style={styles.validacaoCard}>
-                            <Text style={styles.textoValidacao}>Validado</Text>
+                            <Text style={styles.textoValidacao}>{perfil?.chavePix ? 'Cadastrada' : ''}</Text>
                         </View>
                     </View>
 

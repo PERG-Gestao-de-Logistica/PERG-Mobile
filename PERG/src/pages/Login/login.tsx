@@ -15,28 +15,55 @@ export default function Login() {
   const [senha, setSenha] = useState("");
 
   async function entrar() {
-    console.log("ENDERECO:", api.defaults.baseURL);
+    const loginNumerico = login.trim().replace(/\D/g, "");
+
+    if (!loginNumerico) {
+      Alert.alert("Dados inválidos", "Digite seu CPF ou celular.");
+      return;
+    }
+
+    const chaveToken = process.env.EXPO_PUBLIC_TOKEN_KEY || "ChaveToken";
+    let tokenSalvo = false;
+
     try {
-      const resposta = await api.post("/app/entregadores/login", { login, senha });
+      const resposta = await api.post("/app/entregadores/login", {
+        login: loginNumerico,
+        senha,
+      });
 
-      console.log(resposta.data);
-
-      const chaveToken = process.env.EXPO_PUBLIC_TOKEN_KEY || "ChaveToken";
       await AsyncStorage.setItem(chaveToken, resposta.data.token);
+      tokenSalvo = true;
 
-      navigation.navigate('Home');
-      
+      // Contas em análise/suspensas logam, mas a API bloqueia as rotas da Home (401).
+      // Por isso conferimos o status antes de navegar.
+      const { data: perfil } = await api.get("/app/entregadores/eu");
+      const status = String(perfil?.status ?? "");
+
+      if (status === "Ativo" || status === "2") {
+        navigation.navigate("Home");
+        return;
+      }
+
+      await AsyncStorage.removeItem(chaveToken);
+      tokenSalvo = false;
+
+      if (status === "EmAnalise" || status === "1") {
+        Alert.alert(
+          "Cadastro em análise",
+          "Seu cadastro ainda está em análise. Assim que for aprovado, faça login novamente para acessar o app."
+        );
+      } else {
+        Alert.alert("Acesso desativado", "Sua conta não está ativa. Fale com o suporte.");
+      }
     } catch (erro: any) {
-      
-      console.log("STATUS:", erro.response?.status);
-      console.log("RESPOSTA:", erro.response?.data);
-      console.log("MENSAGEM:", erro.message);
+      if (tokenSalvo) {
+        await AsyncStorage.removeItem(chaveToken);
+      }
 
       if (!erro.response) {
-        
         Alert.alert("Sem conexão", "Não foi possível falar com o servidor.");
       } else {
-        Alert.alert("Erro", "Login ou senha inválidos.");
+        Alert.alert("Erro", erro.response?.data?.mensagem ?? "Login ou senha inválidos.");
       }
     }
   }
@@ -63,7 +90,7 @@ export default function Login() {
               )}
             </View>
             <View style={styles.areaLogin}>
-              <TextInput style={baseImput} placeholder="Digite seu e-mail" value={login} onChangeText={setLogin} autoCapitalize="none" />
+              <TextInput style={baseImput} placeholder="Digite seu CPF" value={login} onChangeText={setLogin} autoCapitalize="none" />
               <TextInput style={baseImput} placeholder="Digite sua senha" value={senha} onChangeText={setSenha} secureTextEntry />
               <TouchableOpacity
                 style={styles.btn}

@@ -105,12 +105,27 @@ export const styles = StyleSheet.create({
         fontSize: 13
     },
 
+    cards: {
+        marginBottom: 10
+    },
+
     cardInfo: {
         ...Sombra,
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-around',
+        justifyContent: 'space-between',
+        gap: 10,
         marginBottom: 15
+    },
+
+    iconeCard: {
+        width: 30,
+        height: 30
+    },
+
+    conteudoCard: {
+        flex: 1,
+        gap: 2
     },
 
     tituloCard: {
@@ -136,11 +151,21 @@ export const styles = StyleSheet.create({
         fontSize: 13
     },
 
+    sair: {
+        marginTop: 10,
+        marginBottom: 10
+    },
+
     botaoSair: {
         flexDirection: 'row',
         margin: 5,
         gap: 5,
         alignItems: 'center'
+    },
+
+    iconeSair: {
+        width: 18,
+        height: 18
     },
 
     textoSair: {
