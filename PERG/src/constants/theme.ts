@@ -56,7 +56,7 @@ export const Sombra = {
     padding: 14
 }
 
-export const BotaoVerde = {
+export const BotaoVerde: ViewStyle = {
     borderRadius: 20,
     backgroundColor: '#03BFB5',
     justifyContent: 'center',

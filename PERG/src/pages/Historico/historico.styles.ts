@@ -61,6 +61,7 @@ export const styles = StyleSheet.create({
     textoBotao: {
         ...Titulo,
         fontSize: 20,
+        ...TextoBotaoVerde
     },
 
     overlay: {
@@ -107,6 +108,11 @@ export const styles = StyleSheet.create({
         justifyContent: 'center',
     },
 
+    iconeFechar: {
+        width: 20,
+        height: 20
+    },
+
     areaInput: {
         marginBottom: 37,
         gap: 7
@@ -136,11 +142,6 @@ export const styles = StyleSheet.create({
         alignItems: 'center'
     },
 
-    textoBotao: {
-        fontSize: 20,
-        ...TextoBotaoVerde
-    },
-
     linhaLogo: {
         flexDirection: 'row',
         justifyContent: 'center',
@@ -152,6 +153,11 @@ export const styles = StyleSheet.create({
         backgroundColor: Colors.cinza,
         width: 150,
         marginVertical: 30
+    },
+
+    logo: {
+        alignItems: 'center',
+        justifyContent: 'center',
     },
 
     logoImg: {

@@ -102,6 +102,16 @@ export const styles = StyleSheet.create({
         marginVertical: 30
     },
 
+    logo: {
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+
+    iconeCaminhao: {
+        width: 24,
+        height: 24
+    },
+
     logoImg: {
         width: 50,
         height: 50,

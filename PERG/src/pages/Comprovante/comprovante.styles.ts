@@ -51,6 +51,11 @@ export const styles = StyleSheet.create({
         marginBottom: 20
     },
 
+    iconeCamera: {
+        width: 48,
+        height: 48
+    },
+
     areaInput: {
 
     },

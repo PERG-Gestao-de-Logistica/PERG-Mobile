@@ -2,7 +2,7 @@ import { ScrollView, View, Text, Image, TouchableOpacity, Modal, Pressable, Text
 import { SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "./historico.styles";
 import Footer from "../../components/Footer/Footer";
-import GraficoSemanal from "../../components/GraficoSemanal/GraficoSemanal";
+import GraficoSemanal, { type DiaEntrega } from "../../components/GraficoSemanal/GraficoSemanal";
 import { useState } from "react";
 
 

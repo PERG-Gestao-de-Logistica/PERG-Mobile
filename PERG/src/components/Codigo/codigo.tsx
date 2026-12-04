@@ -1,5 +1,5 @@
 import { StyleSheet, Text, TextInput, View } from "react-native";
-import { Colors, Font, baseCaixaCodigo } from "../constants/theme";
+import { Colors, Font, baseCaixaCodigo } from "../../constants/theme";
 
 type Props = {
   valor: string;

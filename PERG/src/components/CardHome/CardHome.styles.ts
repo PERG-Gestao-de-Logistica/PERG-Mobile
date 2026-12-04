@@ -101,6 +101,11 @@ export const styles = StyleSheet.create({
         justifyContent: 'center',
     },
 
+    iconeFechar: {
+        width: 20,
+        height: 20
+    },
+
     codigoRota: {
         fontSize: 30,
         fontWeight: 'bold',

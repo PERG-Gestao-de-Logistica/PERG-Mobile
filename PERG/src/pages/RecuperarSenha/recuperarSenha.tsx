@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Alert, BackHandler, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { baseEtapas, baseImput } from "../../constants/theme";
-import Etapas from "../../Componentes/etapas";
-import Codigo from "../../Componentes/codigo";
+import Etapas from "../../components/Etapas/etapas";
+import Codigo from "../../components/Codigo/codigo";
 import { useNavigation } from "@react-navigation/native";
 import { styles } from "./recuperarSenha.styles";
 import { recuperacaoSenhaService } from "../../services/recuperacaoSenhaService";

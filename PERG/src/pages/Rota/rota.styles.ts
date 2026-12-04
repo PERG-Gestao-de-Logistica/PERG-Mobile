@@ -215,6 +215,11 @@ export const styles = StyleSheet.create({
         gap: 12,
     },
 
+    iconeObservacao: {
+        width: 24,
+        height: 24,
+    },
+
     textoObservacao: {
         flex: 1,
         fontSize: 15,

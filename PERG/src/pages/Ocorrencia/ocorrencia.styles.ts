@@ -70,6 +70,10 @@ export const styles = StyleSheet.create({
         justifyContent: 'center',
     },
 
+    iconeContainerAtivo: {
+        backgroundColor: Colors.verdeEscuro,
+    },
+
     icone: {
         width: 30,
         height: 30,
