@@ -32,6 +32,14 @@ export const styles = StyleSheet.create({
         alignItems: "center",
     },
 
+    textoReenviar: {
+        fontSize: 16,
+        color: Colors.verde,
+        fontFamily: Font.texto,
+        marginTop: 8,
+        textDecorationLine: "underline",
+    },
+
     titulo: {
         fontFamily: Font.destaque,
         fontSize: 35,
