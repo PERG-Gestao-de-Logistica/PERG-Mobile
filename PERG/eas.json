@@ -1,0 +1,34 @@
+{
+  "cli": {
+    "version": ">= 27.11.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API": "https://perg.chilecentral.cloudapp.azure.com/api",
+        "EXPO_PUBLIC_TOKEN_KEY": "ChaveToken"
+      }
+    },
+    "production": {
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API": "https://perg.chilecentral.cloudapp.azure.com/api",
+        "EXPO_PUBLIC_TOKEN_KEY": "ChaveToken"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

@@ -31,6 +31,12 @@
     "plugins": [
       "expo-router",
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "aa218e86-bf3c-4367-97f1-bc3bbc8aa31e"
+      }
+    }
   }
 }
