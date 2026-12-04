@@ -18,7 +18,9 @@ export const api = axios.create({
 api.interceptors.request.use(async (config) => {
     const chaveToken = process.env.EXPO_PUBLIC_TOKEN_KEY || 'ChaveToken';
     
-    const token = (await AsyncStorage.getItem(chaveToken)) || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTFlNDg4LTQ1ZDQtNzE5OS1iNjUwLTgzYjEyNGNlZWQzMiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJSYWZhZWxsYSBIYWhvbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ImVudHJlZ2Fkb3IiLCJlbnRyZWdhZG9yX2lkIjoiMDFhMWU0ODgtNDVkNC03MTk5LWI2NTAtODNiMTI0Y2VlZDMyIiwiZXhwIjoxNzk2MjE2NDI0LCJpc3MiOiJQZXJnQVBJIiwiYXVkIjoiUGVyZ0Zyb250RW5kIn0.wWjHt6pVnbDrfRrsrRrnFTAAauBOYYvEM6Uyk2VV5zU';
+    const token = (await AsyncStorage.getItem(chaveToken)) || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjAxYTFhYmU1LWExZjAtNzY0Zi1iNTE5LTU1ZDIyZjdmYzFlYyIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJSYWZhZWwgTW90byIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6ImVudHJlZ2Fkb3IiLCJlbnRyZWdhZG9yX2lkIjoiMDFhMWFiZTUtYTFmMC03NjRmLWI1MTktNTVkMjJmN2ZjMWVjIiwiZXhwIjoxNzk2MzkxMTAyLCJpc3MiOiJQZXJnQVBJIiwiYXVkIjoiUGVyZ0Zyb250RW5kIn0.qK8-qaERYhwoZIP3HKjbKN-wQAW_C9At-sQFbnoi9Dk';
+
+    // console.log(token);
 
     if (token) {
         config.headers.Authorization = 'Bearer ' + token;

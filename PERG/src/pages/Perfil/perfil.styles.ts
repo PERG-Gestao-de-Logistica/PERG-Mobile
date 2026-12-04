@@ -4,12 +4,17 @@ import { BotaoVerde, Colors, Margem, Sombra, Texto, TextoBotaoVerde, Titulo } fr
 export const styles = StyleSheet.create({
     safeArea: {
         backgroundColor: Colors.fundoClaro,
-        flex: 1
+        flex: 1,
+        paddingBottom: 90
     },
 
     container: {
         ...Margem,
         paddingTop: 20,
+    },
+
+    scrollContent: {
+        paddingBottom: 26
     },
 
     cabecalho: {

@@ -163,6 +163,7 @@ export default function Home() {
             <ScrollView
                 style={styles.container}
                 showsVerticalScrollIndicator={false}
+                contentContainerStyle={[styles.scrollContent]}
             >
                 <View style={styles.cabecalho}>
                     <View style={styles.textoCabecalho}>

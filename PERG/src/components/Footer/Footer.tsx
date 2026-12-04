@@ -1,4 +1,3 @@
-
 import { View, TouchableOpacity, Image, Text } from 'react-native';
 import { styles } from './Footer.styles';
 import { useNavigation } from '@react-navigation/native';

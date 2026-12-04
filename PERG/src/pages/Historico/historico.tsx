@@ -42,8 +42,12 @@ export default function Historico() {
     }
 
     return (
-        <SafeAreaView style={styles.safeArea}>
-            <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+        <SafeAreaView style={styles.safeArea}
+        >
+            <ScrollView style={styles.container} 
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={[styles.scrollContent]}
+            >
                 {/* CARTEIRA */}
                 <View style={styles.cabecalho}>
                     <Text style={styles.titulo}>Carteira</Text>

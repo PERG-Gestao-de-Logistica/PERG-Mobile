@@ -4,7 +4,7 @@ import { BotaoVerde, Colors, Margem, Texto, Titulo } from '../../constants/theme
 export const styles = StyleSheet.create({
     container: {
         position: 'absolute',
-        bottom: 20,
+        bottom: 0,
         left: 0,
         right: 0,
 

@@ -86,7 +86,10 @@ export default function Perfil() {
 
     return (
         <SafeAreaView style={styles.safeArea}>
-            <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+            <ScrollView style={styles.container}
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={[styles.scrollContent]}
+            >
                 <View style={styles.cabecalho}>
                     <View style={styles.avatarPerfil}>
                         <Text style={styles.textoPerfil}>
