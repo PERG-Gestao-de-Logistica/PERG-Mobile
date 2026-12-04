@@ -198,6 +198,8 @@ export default function Perfil() {
                     </View>
                 </View>
 
+
+
                 <View style={styles.sair}>
                     <TouchableOpacity
                         style={styles.botaoSair}
