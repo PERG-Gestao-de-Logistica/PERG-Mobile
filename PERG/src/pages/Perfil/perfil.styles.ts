@@ -110,6 +110,10 @@ export const styles = StyleSheet.create({
         fontSize: 13
     },
 
+    cards: {
+        marginBottom: 10
+    },
+
     cardInfo: {
         ...Sombra,
         flexDirection: 'row',
@@ -154,11 +158,21 @@ export const styles = StyleSheet.create({
         fontSize: 13
     },
 
+    sair: {
+        marginTop: 10,
+        marginBottom: 10
+    },
+
     botaoSair: {
         flexDirection: 'row',
         margin: 5,
         gap: 5,
         alignItems: 'center'
+    },
+
+    iconeSair: {
+        width: 18,
+        height: 18
     },
 
     textoSair: {

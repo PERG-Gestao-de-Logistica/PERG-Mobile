@@ -3,7 +3,9 @@ import { Alert } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { homeService } from '../services/homeService';
 import { LerJornadaDto, LerRotaAppDto } from '../@types/execucao';
+import { useFocusEffect } from '@react-navigation/native';
 
+<<<<<<< HEAD
 function filtrarRotasAtivas(lista: LerRotaAppDto[] | null | undefined): LerRotaAppDto[] {
     if (!Array.isArray(lista)) return [];
 
@@ -45,14 +47,21 @@ function filtrarRotasAtivas(lista: LerRotaAppDto[] | null | undefined): LerRotaA
 }
 
 export function useHome() {
+=======
+    export function useHome() {
+>>>>>>> 3e9d0d50f781b5812a287d333ed36a39a9826976
     const [jornada, setJornada] = useState<LerJornadaDto | null>(null);
     const [rotas, setRotas] = useState<LerRotaAppDto[]>([]);
     const [carregando, setCarregando] = useState(true);
     const [iniciandoRotaId, setIniciandoRotaId] = useState<string | null>(null);
+<<<<<<< HEAD
 
     const expedienteAtivo = Boolean(
         jornada && !(jornada as any).encerradaEm && !(jornada as any).dataFim
     );
+=======
+    const expedienteAtivo = Boolean(jornada && !jornada.encerradaEm);
+>>>>>>> 3e9d0d50f781b5812a287d333ed36a39a9826976
 
     const carregarHome = useCallback(async (silencioso = false) => {
         try {
@@ -73,6 +82,7 @@ export function useHome() {
                 setRotas([]);
             }
         } catch (error: any) {
+<<<<<<< HEAD
             if (!silencioso) {
                 const msg =
                     error?.response?.data?.mensagem ||
@@ -80,14 +90,19 @@ export function useHome() {
                     'Falha ao buscar dados da Home.';
                 Alert.alert('Erro', msg);
             }
+=======
+            Alert.alert('Erro', error.response?.data?.mensagem || error.message || 'Falha ao buscar dados da Home.');
+>>>>>>> 3e9d0d50f781b5812a287d333ed36a39a9826976
         } finally {
             if (!silencioso) setCarregando(false);
         }
     }, []);
 
-    useEffect(() => {
-        carregarHome();
-    }, [carregarHome]);
+    useFocusEffect(
+        useCallback(() => {
+            carregarHome();  
+        }, [carregarHome])
+    );
 
     useFocusEffect(
         useCallback(() => {

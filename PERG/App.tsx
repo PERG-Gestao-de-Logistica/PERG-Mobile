@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StatusBar, Text, TextInput } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import Routes from './src/Routes';
+import Splash from './src/components/Splash/Splash';
 import { Colors, Font, useAppFonts } from './src/constants/theme';
 
 let fonteGlobalAplicada = false;
@@ -31,19 +32,21 @@ function aplicarFonteGlobal() {
 
 export default function App() {
   const [fontsLoaded] = useAppFonts();
+  const [splashVisivel, setSplashVisivel] = useState(true);
 
-  if (!fontsLoaded) {
-    return null;
+  if (fontsLoaded) {
+    aplicarFonteGlobal();
   }
-
-  aplicarFonteGlobal();
 
   return (
     <SafeAreaProvider>
       <SafeAreaView style={{ flex: 1, backgroundColor: Colors.fundoClaro }}>
         <StatusBar barStyle="dark-content" />
-        <Routes />
+        {fontsLoaded && <Routes />}
       </SafeAreaView>
+      {splashVisivel && (
+        <Splash pronto={fontsLoaded} onFinish={() => setSplashVisivel(false)} />
+      )}
     </SafeAreaProvider>
   );
 }

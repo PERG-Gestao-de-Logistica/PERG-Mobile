@@ -1,14 +1,45 @@
 import { useEffect, useState } from "react";
-import { Image, Keyboard, KeyboardAvoidingView, ScrollView, Text, TextInput, TouchableOpacity, View, } from "react-native";
+import { Alert, Image, Keyboard, KeyboardAvoidingView, ScrollView, Text, TextInput, TouchableOpacity, View, } from "react-native";
 import { baseContainer, baseImput } from "../../constants/theme";
 import { styles } from "./login.styles";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { api } from "../../services/api";
 
 export default function Login() {
 
   const [tecladoAberto, setTecladoAberto] = useState(false);
   const navigation = useNavigation<any>();
+  const [login, setLogin] = useState("");
+  const [senha, setSenha] = useState("");
+
+  async function entrar() {
+    const loginNumerico = login.trim().replace(/\D/g, "");
+
+    if (!loginNumerico) {
+      Alert.alert("Dados inválidos", "Digite seu CPF ou celular.");
+      return;
+    }
+
+    const chaveToken = process.env.EXPO_PUBLIC_TOKEN_KEY || "ChaveToken";
+
+    try {
+      const resposta = await api.post("/app/entregadores/login", {
+        login: loginNumerico,
+        senha,
+      });
+
+      await AsyncStorage.setItem(chaveToken, resposta.data.token);
+      navigation.navigate("Home");
+    } catch (erro: any) {
+      if (!erro.response) {
+        Alert.alert("Sem conexão", "Não foi possível falar com o servidor.");
+      } else {
+        Alert.alert("Erro", erro.response?.data?.mensagem ?? "Login ou senha inválidos.");
+      }
+    }
+  }
 
   useEffect(() => {
     const abrir = Keyboard.addListener("keyboardDidShow", () => setTecladoAberto(true));
@@ -32,11 +63,11 @@ export default function Login() {
               )}
             </View>
             <View style={styles.areaLogin}>
-              <TextInput style={baseImput} placeholder="Digite seu e-mail" />
-              <TextInput style={baseImput} placeholder="Digite sua senha" secureTextEntry />
+              <TextInput style={baseImput} placeholder="Digite seu CPF" value={login} onChangeText={setLogin} autoCapitalize="none" />
+              <TextInput style={baseImput} placeholder="Digite sua senha" value={senha} onChangeText={setSenha} secureTextEntry />
               <TouchableOpacity
                 style={styles.btn}
-                onPress={() => navigation.navigate('Home')}
+                onPress={entrar}
               >
                 <Text style={styles.textoBotao}>Entrar</Text>
               </TouchableOpacity>
@@ -55,3 +86,4 @@ export default function Login() {
     </KeyboardAvoidingView>
   );
 }
+

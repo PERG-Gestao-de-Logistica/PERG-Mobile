@@ -35,12 +35,12 @@ const styles = StyleSheet.create({
     ...baseCaixaCodigo,
   },
   caixaAtiva: {
-    borderColor: Colors.destaque,
+    borderColor: Colors.superficie,
   },
   numero: {
     fontSize: 24,
     fontFamily: Font.texto,
-    color: Colors.primario,
+    color: Colors.verdeEscuro,
   },
   inputOculto: {
     ...StyleSheet.absoluteFillObject,
