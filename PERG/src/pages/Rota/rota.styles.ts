@@ -205,6 +205,18 @@ export const styles = StyleSheet.create({
         fontSize: 15
     },
 
+    botaoDirecionar: {
+        ...BotaoVerde,
+        width: '100%',
+        height: 50,
+        marginTop: 24,
+        padding: 16
+    },
+
+    textoDirecionar: {
+        ...TextoBotaoVerde
+    },
+
     observacao: {
         flexDirection: 'row',
         alignItems: 'center',

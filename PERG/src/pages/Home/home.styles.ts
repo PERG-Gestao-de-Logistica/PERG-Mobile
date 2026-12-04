@@ -5,12 +5,17 @@ export const styles = StyleSheet.create({
 
     safeArea: {
         backgroundColor: Colors.fundoClaro,
-        flex: 1
+        flex: 1,
+        paddingBottom: 90
     },
 
     container: {
         ...Margem,
         paddingTop: 20,
+    },
+
+    scrollContent: {
+        paddingBottom: 26
     },
 
     cabecalho: {
@@ -89,6 +94,75 @@ export const styles = StyleSheet.create({
         justifyContent: 'center',
     },
 
+    cardOferta: {
+        marginTop: 10,
+        marginBottom: 10,
+        ...Sombra
+    },
+
+    cabecalhoOferta: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: 6
+    },
+
+    tituloOferta: {
+        fontSize: 16,
+        color: Colors.preto,
+        ...Titulo
+    },
+
+    badgeValorOferta: {
+        // backgroundColor: Colors.verdeDestaque,
+        // borderRadius: 20
+        paddingHorizontal: 10,
+        paddingVertical: 4,
+    },
+
+    textoValorOferta: {
+        ...TextoBotaoVerde,
+        fontSize: 13,
+    },
+
+    detalhesOferta: {
+        fontSize: 15,
+        ...Texto,
+        marginBottom: 14,
+    },
+
+    acoesOferta: {
+        flexDirection: 'row',
+        gap: 10,
+    },
+
+    botaoRecusarOferta: {
+        ...Sombra,
+        flex: 1.1,
+        alignItems: 'center'
+    },
+
+    textoBotaoRecusar: {
+        color: Colors.preto,
+        fontSize: 15, 
+        ...Titulo
+    },
+
+    botaoAceitarOferta: {
+        flex: 1.4,
+        ...BotaoVerde,
+        alignItems: 'center'
+    },
+
+    botaoAceitarDesabilitado: {
+        backgroundColor: '#9CA3AF',
+    },
+
+    textoBotaoAceitar: {
+        ...TextoBotaoVerde,
+        fontSize: 15
+    },
+
     linhaLogo: {
         flexDirection: 'row',
         justifyContent: 'center',
@@ -117,6 +191,7 @@ export const styles = StyleSheet.create({
         height: 50,
         margin: 10,
         resizeMode: 'contain',
+        marginBottom: 15
     },
 
     semRotasContainer: {

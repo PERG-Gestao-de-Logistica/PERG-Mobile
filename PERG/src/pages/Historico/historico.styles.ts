@@ -4,12 +4,17 @@ import { BotaoVerde, Colors, Margem, Sombra, Texto, TextoBotaoVerde, Titulo } fr
 export const styles = StyleSheet.create({
     safeArea: {
         backgroundColor: Colors.fundoClaro,
-        flex: 1
+        flex: 1,
+        paddingBottom: 90
     },
-
+    
     container: {
         ...Margem,
-        paddingTop: 20
+        paddingTop: 20,
+    },
+
+    scrollContent: {
+        paddingBottom: 26
     },
 
     cabecalho: {
@@ -54,7 +59,7 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
         marginTop: 15,
         height: 40,
-        width: 350,
+        width: 330,
         ...BotaoVerde
     },
 
@@ -76,7 +81,7 @@ export const styles = StyleSheet.create({
         width: '100%',
         maxWidth: 340,
         height: 450,
-        
+
         ...Sombra
     },
 
@@ -120,19 +125,34 @@ export const styles = StyleSheet.create({
 
     rotulo: {
         fontSize: 18,
-        fontWeight: 'bold',
+        ...Titulo,
         color: Colors.preto,
     },
 
     informe: {
-        ...Sombra,
+        backgroundColor: Colors.fundoClaro,
+        shadowColor: '#000000',
+        shadowOffset: {
+            width: 0,
+            height: 2,
+        },
+        shadowOpacity: 0.15,
+        shadowRadius: 2,
+        elevation: 3,
+
+        borderColor: '#7A797D',
+        borderWidth: 1,
+        borderRadius: 10,
+        padding: 6,
         width: '95%',
         height: 30,
-        padding: 7
+
+        ...Texto
     },
 
     valorTotal: {
-        fontSize: 17
+        ...Texto,
+        fontSize: 19
     },
 
     botaoSacar: {
@@ -193,7 +213,7 @@ export const styles = StyleSheet.create({
     kpi: {
         ...Sombra,
         height: 100,
-        width: 120,
+        width: 110,
         justifyContent: 'center'
     },
 

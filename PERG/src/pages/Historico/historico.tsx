@@ -1,42 +1,72 @@
-import { ScrollView, View, Text, Image, TouchableOpacity, Modal, Pressable, TextInput } from "react-native";
+import React, { useState } from "react";
+import { ActivityIndicator, Image, Modal, Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "./historico.styles";
 import Footer from "../../components/Footer/Footer";
+<<<<<<< HEAD
 import GraficoSemanal, { type DiaEntrega } from "../../components/GraficoSemanal/GraficoSemanal";
 import { useState } from "react";
 
+=======
+import GraficoSemanal from "../../components/GraficoSemanal/GraficoSemanal";
+import { useHistorico } from "../../hooks/useHistorico";
+>>>>>>> 3c92a47036d5e6ef9fed9c103012516e95f25c32
 
 export default function Historico() {
-
     const [modalVisivel, setModalVisivel] = useState(false);
 
-    // grafico de entrega semanal
-    const historicoDessaSemana: DiaEntrega[] = [
-        { dia: 'S', entregas: 15, atual: false },
-        { dia: 'T', entregas: 20, atual: false },
-        { dia: 'Q', entregas: 18, atual: false },
-        { dia: 'Q', entregas: 22, atual: false },
-        { dia: 'S', entregas: 12, atual: true },
-        { dia: 'S', entregas: 0, atual: false },
-    ];
+    const {
+        saldo,
+        kpis,
+        semana,
+        carregando,
+        processandoSaque,
+        chavePix,
+        setChavePix,
+        valorSaqueTexto,
+        setValorSaqueTexto,
+        handleConfirmarSaque,
+    } = useHistorico();
+
+    function formatarMoeda(valor: number) {
+        return valor.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL",
+        });
+    }
+
+    if (carregando) {
+        return (
+            <SafeAreaView style={styles.safeArea}>
+                <View style={[styles.container, { justifyContent: "center", alignItems: "center" }]}>
+                    <ActivityIndicator size="large" color="#00BFA5" />
+                    <Text style={{ marginTop: 12 }}>Carregando histórico...</Text>
+                </View>
+                <Footer active="Historico" />
+            </SafeAreaView>
+        );
+    }
 
     return (
-        <SafeAreaView style={styles.safeArea} >
-
-            <ScrollView style={styles.container}
-                showsVerticalScrollIndicator={false}
+        <SafeAreaView style={styles.safeArea}
+        >
+            <ScrollView style={styles.container} 
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={[styles.scrollContent]}
             >
-
                 {/* CARTEIRA */}
                 <View style={styles.cabecalho}>
                     <Text style={styles.titulo}>Carteira</Text>
-                    <Image style={styles.iconeCarteira} source={require('../../../assets/imgs/iconeCarteira.png')}></Image>
+                    <Image
+                        style={styles.iconeCarteira}
+                        source={require("../../../assets/imgs/iconeCarteira.png")}
+                    />
                 </View>
 
                 <View style={styles.saldo}>
                     <View style={styles.conteudoSaldo}>
                         <Text style={styles.tituloSaldo}>Saldo disponível</Text>
-                        <Text style={styles.textoSaldo}>R$ 300,98</Text>
+                        <Text style={styles.textoSaldo}>{formatarMoeda(saldo)}</Text>
                     </View>
                     <TouchableOpacity
                         style={styles.botaoSaldo}
@@ -64,13 +94,9 @@ export default function Historico() {
                             >
                                 <View style={styles.cabecalhoSaque}>
                                     <View style={styles.tituloSaque}>
-                                        <Text
-                                            style={styles.textoSaque}
-                                            numberOfLines={1} >
+                                        <Text style={styles.textoSaque} numberOfLines={1}>
                                             Área de saque
                                         </Text>
-
-                                        {/* <Image style={styles.iconePix} source={require('../../../assets/imgs/iconePix.png')} ></Image> */}
                                     </View>
 
                                     <TouchableOpacity
@@ -80,8 +106,18 @@ export default function Historico() {
                                         accessibilityRole="button"
                                         accessibilityLabel="Fechar modal"
                                     >
-                                        <Image style={styles.iconeFechar} source={require('../../../assets/imgs/iconeX.png')} ></Image>
+                                        <Image
+                                            style={styles.iconeFechar}
+                                            source={require("../../../assets/imgs/iconeX.png")}
+                                        />
                                     </TouchableOpacity>
+                                </View>
+                                
+                                <View style={styles.areaInput}>
+                                    <Text style={styles.rotulo}>Valor disponível:</Text>
+                                    <Text style={styles.valorTotal}>
+                                        {formatarMoeda(saldo)}
+                                    </Text>
                                 </View>
 
                                 <View style={styles.areaInput}>
@@ -91,9 +127,10 @@ export default function Historico() {
                                         placeholder="Informe aqui sua chave Pix"
                                         placeholderTextColor="#000"
                                         textAlignVertical="top"
+                                        value={chavePix}
+                                        onChangeText={setChavePix}
                                     />
                                 </View>
-
 
                                 <View style={styles.areaInput}>
                                     <Text style={styles.rotulo}>Quanto deseja sacar?</Text>
@@ -103,28 +140,26 @@ export default function Historico() {
                                         placeholderTextColor="#000"
                                         keyboardType="numeric"
                                         textAlignVertical="top"
+                                        value={valorSaqueTexto}
+                                        onChangeText={setValorSaqueTexto}
                                     />
                                 </View>
 
-                                <View style={styles.areaInput}>
-                                    <Text style={styles.rotulo}>Valor total</Text>
-                                    <Text style={styles.valorTotal}>
-                                        R$ 900,83
-                                    </Text>
-                                </View>
 
                                 <TouchableOpacity
                                     style={styles.botaoSacar}
                                     activeOpacity={0.8}
-                                    onPress={() => {
-                                        setModalVisivel(false);
-                                        // incia entrega
+                                    disabled={processandoSaque}
+                                    onPress={async () => {
+                                        const sucesso = await handleConfirmarSaque();
+                                        if (sucesso) {
+                                            setModalVisivel(false);
+                                        }
                                     }}
                                 >
                                     <Text style={styles.textoBotao}>
-                                        Confirmar e sacar
+                                        {processandoSaque ? "Processando..." : "Confirmar e sacar"}
                                     </Text>
-
                                 </TouchableOpacity>
                             </Pressable>
                         </Pressable>
@@ -135,7 +170,10 @@ export default function Historico() {
                     <View style={styles.linha} />
 
                     <View style={styles.logo}>
-                        <Image style={styles.logoImg} source={require('../../../assets/imgs/simboloCinza.png')} ></Image>
+                        <Image
+                            style={styles.logoImg}
+                            source={require("../../../assets/imgs/simboloCinza.png")}
+                        />
                     </View>
 
                     <View style={styles.linha} />
@@ -144,22 +182,25 @@ export default function Historico() {
                 {/* JORNADA */}
                 <View style={styles.cabecalhoJornada}>
                     <Text style={styles.tituloJornada}>Jornada</Text>
-                    <Image style={styles.iconeJornada} source={require('../../../assets/imgs/iconeCaminhaoAndando.png')}></Image>
+                    <Image
+                        style={styles.iconeJornada}
+                        source={require("../../../assets/imgs/iconeCaminhaoAndando.png")}
+                    />
                 </View>
 
                 <View style={styles.containerKpi}>
                     <View style={styles.kpi}>
-                        <Text style={styles.tituloKpi}>6</Text>
+                        <Text style={styles.tituloKpi}>{kpis.entregasHoje}</Text>
                         <Text style={styles.textoKpi}>entregas hoje</Text>
                     </View>
 
                     <View style={styles.kpi}>
-                        <Text style={styles.tituloKpi}>83%</Text>
+                        <Text style={styles.tituloKpi}>{kpis.taxaSucesso}%</Text>
                         <Text style={styles.textoKpi}>sucesso</Text>
                     </View>
 
                     <View style={styles.kpi}>
-                        <Text style={styles.tituloKpi}>38 km</Text>
+                        <Text style={styles.tituloKpi}>{kpis.kmRodados} km</Text>
                         <Text style={styles.textoKpi}>rodados</Text>
                     </View>
                 </View>
@@ -168,18 +209,17 @@ export default function Historico() {
                 <View style={styles.cabecalhoSemana}>
                     <View style={styles.textoSemana}>
                         <Text style={styles.tituloSemana}>Semana</Text>
-                        <Image style={styles.iconeSemana} source={require('../../../assets/imgs/iconeCalendario.png')}></Image>
+                        <Image
+                            style={styles.iconeSemana}
+                            source={require("../../../assets/imgs/iconeCalendario.png")}
+                        />
                     </View>
                     <Text style={styles.meta}>Meta diária: 30</Text>
                 </View>
 
-                <GraficoSemanal
-                    dados={historicoDessaSemana}
-                    metaDiaria={30}
-                />
-
+                <GraficoSemanal dados={semana} metaDiaria={30} />
             </ScrollView>
             <Footer active="Historico" />
         </SafeAreaView>
-    )
+    );
 }

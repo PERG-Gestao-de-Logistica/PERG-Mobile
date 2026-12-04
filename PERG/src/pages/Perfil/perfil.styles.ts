@@ -4,12 +4,17 @@ import { BotaoVerde, Colors, Margem, Sombra, Texto, TextoBotaoVerde, Titulo } fr
 export const styles = StyleSheet.create({
     safeArea: {
         backgroundColor: Colors.fundoClaro,
-        flex: 1
+        flex: 1,
+        paddingBottom: 90
     },
 
     container: {
         ...Margem,
         paddingTop: 20,
+    },
+
+    scrollContent: {
+        paddingBottom: 26
     },
 
     cabecalho: {
@@ -52,7 +57,7 @@ export const styles = StyleSheet.create({
     },
 
     info: {
-        marginTop: 17,
+        marginTop: 20,
         alignItems: 'center'
     },
 
@@ -72,8 +77,8 @@ export const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'flex-start',
-        padding: 20,
-        marginBottom: 30
+        padding: 17,
+        marginBottom: 20
     },
 
     imagemEmpresa: {
@@ -113,18 +118,20 @@ export const styles = StyleSheet.create({
         ...Sombra,
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 10,
+        gap: 16,
         marginBottom: 15
     },
 
-    iconeCard: {
-        width: 30,
-        height: 30
+    iconeCard: {    
+        width: 32,
+        height: 32,
+        marginLeft: 17,
+        resizeMode: 'contain'
     },
 
     conteudoCard: {
         flex: 1,
+        alignItems: 'flex-start',
         gap: 2
     },
 

@@ -2,15 +2,12 @@ import { StyleSheet } from 'react-native';
 import { Sombra, Colors, BotaoVerde, Margem, TextoBotaoVerde, Titulo, Texto } from '../../constants/theme';
 
 export const styles = StyleSheet.create({
-
     card: {
-        // backgroundColor: Colors.fundoClaro,
         ...Sombra,
-        // ...Margem,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        marginBottom: 15
+        marginBottom: 15,
     },
 
     cardTexto: {
@@ -29,26 +26,21 @@ export const styles = StyleSheet.create({
 
     nomeLoja: {
         ...TextoBotaoVerde,
-        fontSize: 15
+        fontSize: 15,
     },
 
-    tituloCard: {
-
-
-    },
+    tituloCard: {},
 
     textoTitulo: {
         ...Titulo,
         fontSize: 22,
     },
 
-    subTituloCard: {
-
-    },
+    subTituloCard: {},
 
     textoSubTitulo: {
         ...Texto,
-        fontSize: 15
+        fontSize: 15,
     },
 
     botaoPlay: {
@@ -56,41 +48,44 @@ export const styles = StyleSheet.create({
         height: 50,
         width: 70,
         justifyContent: 'center',
-        alignItems: 'center'
+        alignItems: 'center',
     },
 
     iconePlay: {
         width: 20,
-        height: 20
+        height: 20,
     },
 
     overlay: {
         flex: 1,
-        backgroundColor: 'rgba(0, 0, 0, 0.20)', // desfoca o fundo enquanto o modal estiver aberto
+        backgroundColor: 'rgba(0, 0, 0, 0.20)',
         justifyContent: 'center',
         alignItems: 'center',
         paddingHorizontal: 20,
+        paddingVertical: 24,
     },
 
     modal: {
         width: '100%',
-        maxWidth: 340,
-        height: 500,
-
-        ...Sombra
+        maxWidth: 360,
+        maxHeight: '85%',
+        ...Sombra,
     },
 
     cabecalho: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 5,
-        marginBottom: 50,
+        justifyContent: 'space-between',
+        gap: 8,
+        marginBottom: 22,
     },
 
     tituloRota: {
+        flex: 1,
         flexDirection: 'row',
-        marginRight: 180,
-        gap: 5,
+        alignItems: 'center',
+        gap: 6,
+        ...Titulo,
     },
 
     botaoFechar: {
@@ -102,35 +97,43 @@ export const styles = StyleSheet.create({
     },
 
     iconeFechar: {
-        width: 20,
-        height: 20
+        width: 28,
+        height: 28,
     },
 
     codigoRota: {
         fontSize: 30,
-        fontWeight: 'bold',
-        color: Colors.verdeEscuro,
+        ...TextoBotaoVerde,
     },
 
     iconePinMapa: {
-        marginTop: 7,
-        width: 30,
-        height: 30
+        width: 28,
+        height: 28,
+    },
+
+    scrollConteudo: {
+        flexGrow: 0,
+    },
+
+    scrollConteudoContainer: {
+        paddingBottom: 8,
     },
 
     endereco: {
-        marginBottom: 40,
+        marginBottom: 24,
         gap: 6,
     },
 
     rotulo: {
-        fontSize: 20,
-        fontWeight: 'bold',
+        fontSize: 17,
+        ...Titulo,
         color: Colors.preto,
     },
 
     enderecoTexto: {
-        fontSize: 25,
+        fontSize: 20,
+        lineHeight: 26,
+        ...Texto,
         color: Colors.preto,
     },
 
@@ -139,7 +142,7 @@ export const styles = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'center',
         marginTop: 2,
-        marginBottom: 40,
+        marginBottom: 16,
         paddingHorizontal: 5,
     },
 
@@ -149,19 +152,24 @@ export const styles = StyleSheet.create({
     },
 
     infoValor: {
-        fontSize: 30,
-        fontWeight: 'bold',
+        fontSize: 24,
+        ...Titulo,
         color: Colors.preto,
     },
 
     infoLegenda: {
-        fontSize: 20,
+        fontSize: 18,
+        ...Texto,
         color: Colors.preto,
         marginTop: 3,
     },
 
+    rodapeModal: {
+        paddingTop: 10,
+    },
+
     botaoIniciar: {
-        minHeight: 50,
+        minHeight: 52,
         ...BotaoVerde,
         flexDirection: 'row',
         alignItems: 'center',
@@ -171,8 +179,6 @@ export const styles = StyleSheet.create({
 
     textoBotao: {
         fontSize: 20,
-        fontWeight: 'bold',
-        color: Colors.verdeEscuro,
+        ...TextoBotaoVerde,
     },
-
-})
+});

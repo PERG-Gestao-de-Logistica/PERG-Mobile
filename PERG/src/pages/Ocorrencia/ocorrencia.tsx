@@ -1,73 +1,79 @@
-import { Image, Pressable, SafeAreaView, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
-import { styles } from "./ocorrencia.styles";
-import { useNavigation } from "@react-navigation/native";
-import { useState } from "react";
+import React from 'react';
+import { Image, Pressable, SafeAreaView, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useOcorrencia } from '../../hooks/useOcorrencia';
+import { OcorrenciaRouteParams } from '../../@types/ocorrencia';
+import { styles } from './ocorrencia.styles';
 
 export default function Ocorrencia() {
+    const navigation = useNavigation<any>();
+    const route = useRoute<any>();
+    const params = (route.params || {}) as OcorrenciaRouteParams;
 
     const motivos = [
         {
-            id: 'ausente',
+            id: 1,
             titulo: 'Cliente ausente',
             icone: require('../../../assets/imgs/iconeClienteX.png'),
         },
         {
-            id: 'endereco',
+            id: 2,
             titulo: 'Endereço não encontrado',
             icone: require('../../../assets/imgs/iconeEnderecoX.png'),
         },
         {
-            id: 'recusou',
+            id: 3,
             titulo: 'Cliente recusou',
             icone: require('../../../assets/imgs/iconeRecusou.png'),
         },
         {
-            id: 'avariada',
+            id: 4,
             titulo: 'Mercadoria avariada',
             icone: require('../../../assets/imgs/iconeMercadoria.png'),
         },
         {
-            id: 'outro',
+            id: 5,
             titulo: 'Outro motivo',
             icone: require('../../../assets/imgs/iconeOutro.png'),
         },
     ];
 
-    const [selecionado, setSelecionado] = useState('ausente');
-    const navigation = useNavigation<any>();
+    const {
+        tipoSelecionado,
+        setTipoSelecionado,
+        descricao,
+        setDescricao,
+        enviando,
+        enviarOcorrencia,
+    } = useOcorrencia(params.paradaId);
 
     return (
-        <SafeAreaView style={styles.safeArea} >
-
-            <ScrollView style={styles.container}
-                showsVerticalScrollIndicator={false}
-            >
+        <SafeAreaView style={styles.safeArea}>
+            <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
                 <View style={styles.cabecalho}>
                     <View style={styles.topo}>
                         <TouchableOpacity
                             style={styles.botaoVoltar}
-                            onPress={() => {
-                                navigation.navigate("Rota")
-                            }}>
+                            onPress={() => navigation.goBack()}
+                        >
                             <Image source={require('../../../assets/imgs/iconeSetaVerde.png')} />
                         </TouchableOpacity>
                         <Text style={styles.tituloTopo}>Ocorrência</Text>
                     </View>
-                    <Text style={styles.textoCabecalho}>Marina Costa - pedido #342342</Text>
+                    <Text style={styles.textoCabecalho}>
+                        {params.clienteNome || 'Cliente'} - pedido #{params.pedidoNumero || '---'}
+                    </Text>
                 </View>
 
                 <View style={styles.opcoes}>
                     {motivos.map((motivo) => {
-                        const ativo = selecionado === motivo.id;
+                        const ativo = tipoSelecionado === motivo.id;
 
                         return (
                             <Pressable
                                 key={motivo.id}
-                                onPress={() => setSelecionado(motivo.id)}
-                                style={[
-                                    styles.card,
-                                    ativo && styles.cardAtivo,
-                                ]}
+                                onPress={() => setTipoSelecionado(motivo.id)}
+                                style={[styles.card, ativo && styles.cardAtivo]}
                             >
                                 <View
                                     style={[
@@ -77,28 +83,17 @@ export default function Ocorrencia() {
                                 >
                                     <Image
                                         source={motivo.icone}
-                                        style={[
-                                            styles.icone,
-                                            { tintColor: '#FFFFFF' },
-                                        ]}
+                                        style={[styles.icone, { tintColor: '#FFFFFF' }]}
                                         resizeMode="contain"
                                     />
                                 </View>
 
-                                <Text style={styles.titulo}>
-                                    {motivo.titulo}
-                                </Text>
+                                <Text style={styles.titulo}>{motivo.titulo}</Text>
 
-                                <View
-                                    style={[
-                                        styles.radio,
-                                        ativo && styles.radioAtivo,
-                                    ]}
-                                >
+                                <View style={[styles.radio, ativo && styles.radioAtivo]}>
                                     {ativo && <View style={styles.radioPonto} />}
                                 </View>
                             </Pressable>
-
                         );
                     })}
 
@@ -108,28 +103,36 @@ export default function Ocorrencia() {
                         placeholderTextColor="#000"
                         multiline
                         textAlignVertical="top"
+                        value={descricao}
+                        onChangeText={setDescricao}
                     />
 
                     <View style={styles.info}>
-                        <Image 
-                        source={require('../../../assets/imgs/iconeLocOcorrencia.png')}
-                        style={styles.imgLoc}
+                        <Image
+                            source={require('../../../assets/imgs/iconeLocOcorrencia.png')}
+                            style={styles.imgLoc}
                         />
-                        <Text style={styles.locTexto}>Localização e horário anexados automaticamente</Text>
+                        <Text style={styles.locTexto}>
+                            Localização e horário anexados automaticamente
+                        </Text>
                     </View>
 
                     <TouchableOpacity
                         style={styles.botaoRegistrar}
-                        onPress={() => {
-                            navigation.navigate("Rota")
+                        disabled={enviando}
+                        onPress={async () => {
+                            const sucesso = await enviarOcorrencia();
+                            if (sucesso) {
+                                navigation.navigate('Rota');
+                            }
                         }}
                     >
                         <Text style={styles.textoAcao}>
-                            Registrar e seguir rota
+                            {enviando ? 'Registrando...' : 'Registrar e seguir rota'}
                         </Text>
                     </TouchableOpacity>
                 </View>
             </ScrollView>
         </SafeAreaView>
-    )
+    );
 }

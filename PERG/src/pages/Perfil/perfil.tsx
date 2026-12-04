@@ -1,138 +1,201 @@
+import React from "react";
+import { ActivityIndicator, Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { styles } from "./perfil.styles";
-import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
-import Footer from "../../components/Footer/Footer";
 import { useNavigation } from "@react-navigation/native";
+import Footer from "../../components/Footer/Footer";
 import { usePerfil } from "../../hooks/usePerfil";
-import { iniciais } from "../../utils/iniciais";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-
-function formatarData(iso?: string | null) {
-    if (!iso) return '';
-    const [ano, mes, dia] = iso.slice(0, 10).split('-');
-    return dia && mes && ano ? `${dia}/${mes}/${ano}` : iso;
-}
-
-function rotuloDocumento(status?: string) {
-    if (status === 'Aprovado') return 'Validada';
-    if (status === 'Pendente') return 'Em análise';
-    if (status === 'Rejeitado') return 'Rejeitada';
-    return '—';
-}
+import { styles } from "./perfil.styles";
 
 export default function Perfil() {
-
     const navigation = useNavigation<any>();
-    const { perfil } = usePerfil();
-    const documentos = perfil?.documentos ?? [];
-    const cnh = documentos.find((d) => d.tipo === 'Cnh');
-    const veiculo = perfil?.veiculo;
-    const descricaoVeiculo = veiculo
-        ? [veiculo.tipo, veiculo.modelo, veiculo.placa].filter(Boolean).join(' • ')
-        : '';
+    const { perfil, estatisticas, carregando, obterIniciais, handleSair } = usePerfil();
 
+    function formatarValidadeCnh(dataIso?: string | null) {
+        if (!dataIso) return "Documentação verificada";
+        const ano = new Date(dataIso).getFullYear();
+        return isNaN(ano) ? dataIso : `vence em ${ano}`;
+    }
 
-    async function sair() {
-        const chaveToken = process.env.EXPO_PUBLIC_TOKEN_KEY || "ChaveToken";
-        await AsyncStorage.removeItem(chaveToken);
-        navigation.reset({ index: 0, routes: [{ name: "Login" }] });
+    function formatarTipoVeiculo(tipo?: number | string | null): string {
+        if (tipo === null || tipo === undefined || tipo === "") return "";
+        const mapa: Record<string, string> = {
+            "1": "Bicicleta",
+            bike: "Bicicleta",
+            bicicleta: "Bicicleta",
+            "2": "Moto",
+            moto: "Moto",
+            motocicleta: "Moto",
+            "3": "Carro",
+            carro: "Carro",
+            "4": "Utilitário",
+            utilitario: "Utilitário",
+            van: "Van",
+        };
+        const chave = String(tipo).trim().toLowerCase();
+        return mapa[chave] || String(tipo);
+    }
+
+    function formatarTextoCnh(): string {
+        if (perfil?.cnhCategoria) {
+            return `Categoria ${perfil.cnhCategoria} - ${formatarValidadeCnh(perfil.cnhValidade)}`;
+        }
+        const tipo = formatarTipoVeiculo(perfil?.veiculoTipo).toLowerCase();
+        if (tipo === "bicicleta") return "Dispensada para bicicleta";
+        if (tipo === "moto") return "Categoria A - Habilitado";
+        if (tipo === "carro" || tipo === "utilitário" || tipo === "van") {
+            return "Categoria B - Habilitado";
+        }
+        return "Não informada";
+    }
+
+    function formatarTextoVeiculo(): string {
+        const tipoFormatado = formatarTipoVeiculo(perfil?.veiculoTipo);
+        const modeloOuTipo = perfil?.veiculoModelo || tipoFormatado;
+        const placa = perfil?.veiculoPlaca?.trim();
+
+        if (!modeloOuTipo && !placa) return "Não informado";
+
+        const partes = [modeloOuTipo, placa].filter(Boolean).join(" - ");
+        return perfil?.capacidadeVolumes
+            ? `${partes} (${perfil.capacidadeVolumes} vol.)`
+            : partes;
+    }
+
+    const cadastroAprovado =
+        Number(perfil?.status) === 2 ||
+        String(perfil?.status || "").toLowerCase().includes("aprovado");
+
+    const textoSubtituloVeiculo = [
+        perfil?.veiculoModelo || formatarTipoVeiculo(perfil?.veiculoTipo),
+        perfil?.veiculoPlaca,
+    ]
+        .filter(Boolean)
+        .join(" - ");
+
+    if (carregando) {
+        return (
+            <SafeAreaView style={styles.safeArea}>
+                <View style={[styles.container, { justifyContent: "center", alignItems: "center" }]}>
+                    <ActivityIndicator size="large" color="#00BFA5" />
+                    <Text style={{ marginTop: 12 }}>Carregando perfil...</Text>
+                </View>
+                <Footer active="Perfil" />
+            </SafeAreaView>
+        );
     }
 
     return (
-        <SafeAreaView style={styles.safeArea} >
-
+        <SafeAreaView style={styles.safeArea}>
             <ScrollView style={styles.container}
                 showsVerticalScrollIndicator={false}
+                contentContainerStyle={[styles.scrollContent]}
             >
-
                 <View style={styles.cabecalho}>
                     <View style={styles.avatarPerfil}>
-                        <Text style={styles.textoPerfil}>{iniciais(perfil?.nome ?? '')}</Text>
+                        <Text style={styles.textoPerfil}>
+                            {obterIniciais(perfil?.nome)}
+                        </Text>
                     </View>
 
-                    <Text style={styles.nome}>{perfil?.nome}</Text>
-                    <Text style={styles.veiculo}>{descricaoVeiculo || 'Veículo não cadastrado'}</Text>
-
+                    <Text style={styles.nome}>{perfil?.nome || "Entregador"}</Text>
+                    <Text style={styles.veiculo}>
+                        {textoSubtituloVeiculo || "Veículo não cadastrado"}
+                    </Text>
                 </View>
 
                 <View style={styles.informacoes}>
                     <View style={styles.info}>
-                        <Text style={styles.principal}>
-                            {perfil?.notaMedia != null
-                                ? perfil.notaMedia.toFixed(1).replace(".", ",")
-                                : "—"}
-                        </Text>
+                        <Text style={styles.principal}>{estatisticas.notaMedia}</Text>
                         <Text style={styles.secundaria}>nota</Text>
                     </View>
 
                     <View style={styles.info}>
-                        <Text style={styles.principal}>
-                            {perfil?.taxaSucesso != null ? Math.round(perfil.taxaSucesso * 100) + '%' : '—'}
-                        </Text>
+                        <Text style={styles.principal}>{estatisticas.taxaSucesso}%</Text>
                         <Text style={styles.secundaria}>sucesso</Text>
                     </View>
 
                     <View style={styles.info}>
-                        <Text style={styles.principal}>{perfil?.totalEntregas ?? '—'}</Text>
+                        <Text style={styles.principal}>
+                            {estatisticas.totalEntregas.toLocaleString("pt-BR")}
+                        </Text>
                         <Text style={styles.secundaria}>entregas</Text>
                     </View>
                 </View>
 
                 <View style={styles.cardEmpresa}>
                     <View style={styles.imagemEmpresa}>
-                        <Image style={styles.iconeEmpresa} source={require('../../../assets/imgs/iconeEmpresa.png')}></Image>
+                        <Image
+                            style={styles.iconeEmpresa}
+                            source={require("../../../assets/imgs/iconeEmpresa.png")}
+                        />
                     </View>
                     <View style={styles.conteudoEmpresa}>
-                        <Text style={styles.tituloEmpresa}>Minha empresa</Text>
-                        <Text style={styles.textoEmpresa}>1 equipe - CLT</Text>
+                        <Text style={styles.tituloEmpresa}>
+                            {perfil?.empresaNome || "Minha empresa"}
+                        </Text>
+                        <Text style={styles.textoEmpresa}>
+                            {perfil?.tipoVinculo || "Entregador parceiro"}
+                        </Text>
                     </View>
                 </View>
 
                 <View style={styles.cards}>
-
                     {/* CNH */}
                     <View style={styles.cardInfo}>
-                        <Image style={styles.iconeCard} source={require('../../../assets/imgs/iconeCnh.png')}></Image>
+                        <Image
+                            style={styles.iconeCard}
+                            source={require("../../../assets/imgs/iconeCnh.png")}
+                        />
                         <View style={styles.conteudoCard}>
                             <Text style={styles.tituloCard}>CNH</Text>
                             <Text style={styles.textoCard}>
-                                {cnh
-                                    ? [
-                                        cnh.categoria ? `Categoria ${cnh.categoria}` : null,
-                                        cnh.validade ? `vence em ${formatarData(cnh.validade)}` : null,
-                                    ].filter(Boolean).join(' - ')
-                                    : 'Não informada'}
+                                {formatarTextoCnh()}
                             </Text>
                         </View>
                         <View style={styles.validacaoCard}>
-                            <Text style={styles.textoValidacao}>{rotuloDocumento(cnh?.status)}</Text>
+                            <Text style={styles.textoValidacao}>
+                                {cadastroAprovado ? "Validada" : "Em análise"}
+                            </Text>
                         </View>
                     </View>
 
                     {/* Veiculo */}
                     <View style={styles.cardInfo}>
-                        <Image style={styles.iconeCard} source={require('../../../assets/imgs/iconeMoto.png')}></Image>
+                        <Image
+                            style={styles.iconeCard}
+                            source={require("../../../assets/imgs/iconeMoto.png")}
+                        />
                         <View style={styles.conteudoCard}>
                             <Text style={styles.tituloCard}>Veículo</Text>
-                            <Text style={styles.textoCard}>{descricaoVeiculo || 'Não informado'}</Text>
+                            <Text style={styles.textoCard}>
+                                {formatarTextoVeiculo()}
+                            </Text>
                         </View>
                         <View style={styles.validacaoCard}>
-                            <Text style={styles.textoValidacao}>{veiculo?.verificado ? 'Validado' : 'Não verificado'}</Text>
+                            <Text style={styles.textoValidacao}>
+                                {cadastroAprovado ? "Validado" : "Em análise"}
+                            </Text>
                         </View>
                     </View>
 
                     {/* Pix */}
                     <View style={styles.cardInfo}>
-                        <Image style={styles.iconeCard} source={require('../../../assets/imgs/iconePix.png')}></Image>
+                        <Image
+                            style={styles.iconeCard}
+                            source={require("../../../assets/imgs/iconePix.png")}
+                        />
                         <View style={styles.conteudoCard}>
                             <Text style={styles.tituloCard}>Pix</Text>
-                            <Text style={styles.textoCard} numberOfLines={1}>{perfil?.chavePix || 'Seu pagamento pelo app'}</Text>
+                            <Text style={styles.textoCard} numberOfLines={1}>
+                                {perfil?.chavePix || "Seu pagamento pelo app"}
+                            </Text>
                         </View>
                         <View style={styles.validacaoCard}>
-                            <Text style={styles.textoValidacao}>{perfil?.chavePix ? 'Cadastrada' : ''}</Text>
+                            <Text style={styles.textoValidacao}>
+                                {perfil?.chavePix ? "Validado" : "Pendente"}
+                            </Text>
                         </View>
                     </View>
-
                 </View>
 
 
@@ -140,14 +203,24 @@ export default function Perfil() {
                 <View style={styles.sair}>
                     <TouchableOpacity
                         style={styles.botaoSair}
-                        onPress={sair}>
-                        <Image style={styles.iconeSair} source={require('../../../assets/imgs/iconeX.png')}></Image>
+                        onPress={() =>
+                            handleSair(() =>
+                                navigation.reset({
+                                    index: 0,
+                                    routes: [{ name: "Login" }],
+                                })
+                            )
+                        }
+                    >
+                        <Image
+                            style={styles.iconeSair}
+                            source={require("../../../assets/imgs/iconeX.png")}
+                        />
                         <Text style={styles.textoSair}>Sair</Text>
                     </TouchableOpacity>
                 </View>
-
-            </ScrollView >
+            </ScrollView>
             <Footer active="Perfil" />
-        </SafeAreaView >
-    )
+        </SafeAreaView>
+    );
 }
